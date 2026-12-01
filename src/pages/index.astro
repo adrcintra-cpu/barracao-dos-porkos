@@ -1012,11 +1012,11 @@ const ext = (href: string) => /^https?:/.test(href);
     wheel.addEventListener("pointerup", soltar);
     wheel.addEventListener("pointercancel", soltar);
 
-    /* Pré-carrega o YouTube quando a seção se aproxima */
+    /* Pré-carrega o YouTube quando a seção se aproxima (só com cookies aceitos) */
     new IntersectionObserver(
       (ents, obs) => {
         if (ents[0].isIntersecting) {
-          iniciarYT();
+          if ((window as any).bdpCookies?.aceito?.()) iniciarYT();
           obs.disconnect();
         }
       },
