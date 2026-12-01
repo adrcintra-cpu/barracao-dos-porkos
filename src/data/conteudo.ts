@@ -23,6 +23,7 @@ export const nav = [
   { id: "nossa-historia", label: "Nossa história" },
   { id: "amor-ao-palestra", label: "Amor ao Palestra" },
   { id: "a-resenha", label: "A resenha" },
+  { id: "fotos", label: "Fotos" },
   { id: "radio", label: "Rádio" },
   { id: "parceiros", label: "Parceiros" },
   { id: "contato", label: "Contato" },
@@ -97,7 +98,30 @@ export const facaParte = {
   ],
 };
 
-/* 05 — RÁDIO BARRACÃO -------------------------------------------- */
+/* 05 — GALERIA (fotos do Instagram @barracaodosporko) ------------- */
+export const galeria = {
+  id: "fotos",
+  label: "Fotos",
+  titulo: "Cada encontro vira *história*.",
+  texto:
+    "O barracão cheio, a bandeira estendida, a porcada reunida. Alguns dos nossos momentos — tem muito mais no Instagram.",
+  perfil: { label: "Ver mais no Instagram", href: "https://www.instagram.com/barracaodosporko/" },
+  // Fotos em /public/media/fotos/. Cada uma abre o post original no Instagram.
+  fotos: [
+    { src: "/media/fotos/bdp-foto-01.webp", w: 480, h: 640, alt: "Porcada fazendo festa com sinalizadores verdes dentro do barracão", post: "https://www.instagram.com/barracaodosporko/p/DgVIfNupeXa/" },
+    { src: "/media/fotos/bdp-foto-02.webp", w: 640, h: 640, alt: "Amigos reunidos no barracão em frente à bandeira do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/Def72KyMU0V/" },
+    { src: "/media/fotos/bdp-foto-03.webp", w: 640, h: 640, alt: "Porcada na rua, à noite, com a bandeirona do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/DVpm0a2jOZg/" },
+    { src: "/media/fotos/bdp-foto-04.webp", w: 640, h: 640, alt: "Porcada reunida à noite na mata, com a bandeira do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/DVpUopFDISH/" },
+    { src: "/media/fotos/bdp-foto-05.webp", w: 525, h: 640, alt: "Amigos com camisas do Palmeiras reunidos à noite entre as árvores", post: "https://www.instagram.com/barracaodosporko/p/DVXVpuqDAI3/" },
+    { src: "/media/fotos/bdp-foto-06.webp", w: 480, h: 640, alt: "Porcada de verde reunida à noite entre as árvores", post: "https://www.instagram.com/barracaodosporko/p/DQdUiLmDDWy/" },
+    { src: "/media/fotos/bdp-foto-07.webp", w: 480, h: 640, alt: "Galera no barracão sob a bandeira do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/DLeDbfaMi-J/" },
+    { src: "/media/fotos/bdp-foto-08.webp", w: 640, h: 640, alt: "Amigos de verde reunidos em frente à bandeira do Barracão", post: "https://www.instagram.com/barracaodosporko/p/DLRLxZkM0_9/" },
+    { src: "/media/fotos/bdp-foto-09.webp", w: 640, h: 640, alt: "Porcada reunida no barracão", post: "https://www.instagram.com/barracaodosporko/p/DLGdzpfssWr/" },
+    { src: "/media/fotos/bdp-foto-10.webp", w: 640, h: 480, alt: "Turma do Barracão reunida em frente à bandeira", post: "https://www.instagram.com/barracaodosporko/p/DK8OClssDmF/" },
+  ],
+};
+
+/* 06 — RÁDIO BARRACÃO -------------------------------------------- */
 export const radio = {
   label: "Rádio Barracão",
   titulo: "Nossa paixão virou *música*.",
@@ -123,7 +147,7 @@ export const radio = {
   ],
 };
 
-/* 06 — PARCEIROS ------------------------------------------------- */
+/* 07 — PARCEIROS ------------------------------------------------- */
 export const parceiros = {
   label: "Parceiros",
   titulo: "Quem fortalece nossa *resenha*.",
@@ -141,7 +165,7 @@ export const parceiros = {
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
 
-/* 07 — REDES SOCIAIS --------------------------------------------- */
+/* 08 — REDES SOCIAIS --------------------------------------------- */
 export const redes = {
   label: "Redes sociais",
   titulo: "A resenha continua por *aqui*.",
@@ -156,7 +180,7 @@ export const redes = {
   ],
 };
 
-/* 08 — CONTATO --------------------------------------------------- */
+/* 09 — CONTATO --------------------------------------------------- */
 export const contato = {
   label: "Contato",
   titulo: "Chega mais, *Porko!*",

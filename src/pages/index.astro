@@ -12,6 +12,7 @@ import {
   redes,
   contato,
   rodape,
+  galeria,
 } from "../data/conteudo";
 import { destaque, palavras, semMarcas } from "../lib/destaque";
 
@@ -248,10 +249,36 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
-    <!-- 05 — RÁDIO BARRACÃO -->
+    <!-- 05 — FOTOS -->
+    <section id={galeria.id} class="galeria">
+      <div class="wrap">
+        <p class="sec-head mono"><span class="n">[ 05 ]</span>{galeria.label}</p>
+        <div class="galeria-head">
+          <div>
+            <h2 class="display h2" data-reveal set:html={destaque(galeria.titulo)} />
+            <p class="sec-txt" data-reveal style="--d:.1s">{galeria.texto}</p>
+          </div>
+          <a class="btn btn--ghost" href={galeria.perfil.href} target="_blank" rel="noopener" data-reveal>
+            {galeria.perfil.label} <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <ul class="fotos">
+          {galeria.fotos.map((f, i) => (
+            <li data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+              <a href={f.post} target="_blank" rel="noopener" aria-label={`${f.alt} — ver no Instagram`}>
+                <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" />
+                <span class="foto-ver mono" aria-hidden="true">Ver no Instagram ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 — RÁDIO BARRACÃO -->
     <section id="radio" class="radio">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 05 ]</span>{radio.label}</p>
+        <p class="sec-head mono"><span class="n">[ 06 ]</span>{radio.label}</p>
         <div class="radio-panel" data-reveal>
           <div class="radio-head">
             <span class="onair mono"><span class="rec" aria-hidden="true"></span>No ar</span>
@@ -362,10 +389,10 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
-    <!-- 05 — EMPRESAS QUE ACREDITAM -->
+    <!-- 07 — PARCEIROS -->
     <section id="parceiros" class="parc">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 06 ]</span>{parceiros.label}</p>
+        <p class="sec-head mono"><span class="n">[ 07 ]</span>{parceiros.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(parceiros.titulo)} />
         <p class="sec-txt" data-reveal style="--d:.1s">{parceiros.texto}</p>
         <ul class="logos">
@@ -391,10 +418,10 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
-    <!-- 07 — REDES SOCIAIS -->
+    <!-- 08 — REDES SOCIAIS -->
     <section id="redes" class="redes">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 07 ]</span>{redes.label}</p>
+        <p class="sec-head mono"><span class="n">[ 08 ]</span>{redes.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(redes.titulo)} />
         <p class="sec-txt" data-reveal style="--d:.1s">{redes.texto}</p>
         <ul class="redes-list">
@@ -411,10 +438,10 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
-    <!-- 08 — CONTATO -->
+    <!-- 09 — CONTATO -->
     <section id="contato" class="contato">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 08 ]</span>{contato.label}</p>
+        <p class="sec-head mono"><span class="n">[ 09 ]</span>{contato.label}</p>
         <div class="contato-grid">
           <div>
             <h2 class="display h2" data-reveal set:html={destaque(contato.titulo)} />
@@ -1545,6 +1572,67 @@ const ext = (href: string) => /^https?:/.test(href);
     }
     .card {
       min-height: 0;
+    }
+  }
+
+  /* ---------- 05 Fotos ---------- */
+  .galeria-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .fotos {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    columns: 4 240px;
+    column-gap: 12px;
+  }
+  .fotos li {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .fotos a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--linha);
+  }
+  .fotos img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+  }
+  .foto-ver {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2.5rem 1rem 0.9rem;
+    background: linear-gradient(0deg, rgb(24 63 56 / 0.92), transparent);
+    color: var(--cerveja);
+    font-size: 0.7rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s, transform 0.35s;
+  }
+  .fotos a:hover img,
+  .fotos a:focus-visible img {
+    transform: scale(1.05);
+  }
+  .fotos a:hover .foto-ver,
+  .fotos a:focus-visible .foto-ver {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 600px) {
+    .fotos {
+      columns: 2;
+      column-gap: 8px;
+    }
+    .fotos li {
+      margin-bottom: 8px;
     }
   }
 
