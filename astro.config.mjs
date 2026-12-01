@@ -3,6 +3,6 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  // Defina o domínio de produção para gerar canonical/OG absolutos:
-  // site: "https://seu-dominio.com",
+  // Domínio de produção: gera canonical, og:url e imagens de compartilhamento absolutos.
+  site: "https://www.barracaodosporkos.com.br",
 });

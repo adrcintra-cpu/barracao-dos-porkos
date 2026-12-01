@@ -16,7 +16,13 @@ export const site = {
   titulo: "Barracão dos Porkos — Avanti, Palestra!",
   descricao:
     "Um barracão, grandes amigos, chope gelado e uma paixão que não se explica. Aqui, ser palmeirense é um jeito de viver.",
-  url: "", // domínio de produção, quando houver
+  url: "https://www.barracaodosporkos.com.br",
+};
+
+/* Rastreamento: preencha os IDs para ativar. Nada carrega sem o aceite de cookies. */
+export const rastreamento = {
+  gtm: "", // Google Tag Manager, ex.: "GTM-XXXXXXX"
+  ga4: "", // Google Analytics 4 direto (use só se não usar o GTM), ex.: "G-XXXXXXXXXX"
 };
 
 export const nav = [

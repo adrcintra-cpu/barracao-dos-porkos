@@ -1,17 +1,31 @@
 ---
 import "../styles/global.css";
+import { site, redes, rastreamento } from "../data/conteudo";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "Barracão dos Porkos",
   description = "",
-  image = "/media/b4.webp",
+  image = "/og.jpg",
+  noindex = false,
 } = Astro.props;
+const { gtm, ga4 } = rastreamento;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.nome,
+  url: site.url,
+  logo: new URL("/media/selo.webp", site.url).href,
+  description: site.descricao,
+  address: { "@type": "PostalAddress", addressLocality: "Limeira", addressRegion: "SP", addressCountry: "BR" },
+  sameAs: redes.lista.map((r) => r.href).filter(Boolean),
+};
 
 // Só emite canonical/OG absolutos quando `site` estiver definido no astro.config.
 const canonical = Astro.site
@@ -34,11 +48,55 @@ const ogImage = Astro.site ? new URL(image, Astro.site) : image;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
 
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Selo do ${site.nome}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Consentimento (Google Consent Mode v2): tudo negado até o aceite -->
+    {(gtm || ga4) && (
+      <script is:inline define:vars={{ gtm, ga4 }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var aceito = false;
+        try { aceito = localStorage.getItem("bdp-cookies") === "aceito"; } catch (e) {}
+        var estado = aceito ? "granted" : "denied";
+        gtag("consent", "default", {
+          ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+          analytics_storage: estado, wait_for_update: 500,
+        });
+        window.bdpCarregarRastreamento = function () {
+          if (window.__bdpRastreio) return;
+          window.__bdpRastreio = true;
+          var s = document.createElement("script");
+          s.async = true;
+          if (gtm) {
+            dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+            s.src = "https://www.googletagmanager.com/gtm.js?id=" + gtm;
+          } else {
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4;
+            gtag("js", new Date());
+            gtag("config", ga4, { anonymize_ip: true });
+          }
+          document.head.appendChild(s);
+        };
+        if (aceito) window.bdpCarregarRastreamento();
+      </script>
+    )}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,8 +113,8 @@ const ogImage = Astro.site ? new URL(image, Astro.site) : image;
     <div class="cookies" data-cookies hidden role="dialog" aria-live="polite" aria-label="Aviso de cookies">
       <p class="cookies-txt">
         <strong class="mono">Cookies</strong>
-        Usamos o armazenamento do navegador só para lembrar a sua escolha. O player do iPod carrega
-        YouTube e Spotify, que usam cookies próprios — eles só são ativados se você aceitar.
+        Usamos cookies para medir as visitas e para o player do iPod (YouTube e Spotify). Eles só são
+        ativados se você aceitar.
         <a href="/politica-de-privacidade">Política de privacidade</a>
       </p>
       <div class="cookies-acoes">
@@ -101,11 +159,14 @@ const ogImage = Astro.site ? new URL(image, Astro.site) : image;
       box?.querySelector("[data-cookies-aceitar]")?.addEventListener("click", () => {
         gravar("aceito");
         fechar();
+        w.gtag?.("consent", "update", { analytics_storage: "granted" });
+        w.bdpCarregarRastreamento?.();
         window.dispatchEvent(new CustomEvent("bdp:cookies", { detail: "aceito" }));
       });
       box?.querySelector("[data-cookies-recusar]")?.addEventListener("click", () => {
         gravar("essenciais");
         fechar();
+        w.gtag?.("consent", "update", { analytics_storage: "denied" });
         window.dispatchEvent(new CustomEvent("bdp:cookies", { detail: "essenciais" }));
       });
       document.addEventListener("click", (e) => {
