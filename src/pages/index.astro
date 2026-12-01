@@ -32,7 +32,7 @@ const ext = (href: string) => /^https?:/.test(href);
   <header class="topbar" data-topbar>
     <div class="wrap topbar-in">
       <a href="#topo" class="brand" aria-label={`${site.nome} — início`}>
-        <img src="/media/selo-sm.webp" alt="" width="72" height="75" />
+        <img src="/media/selo-md.webp" srcset="/media/selo-sm.webp 128w, /media/selo-md.webp 256w" sizes="(max-width: 860px) 84px, 124px" alt="" width="124" height="129" fetchpriority="high" />
         <span class="brand-name">Barracão<br />dos Porkos</span>
       </a>
       <nav aria-label="Principal" class="nav-desk">
@@ -1141,41 +1141,49 @@ const ext = (href: string) => /^https?:/.test(href);
 
   /* ---------- Cabeçalho ---------- */
   .topbar {
+    --barra: 4.75rem;
+    --selo: 124px;
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
-    transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
-  }
-  .topbar.is-solid {
-    background: rgb(24 63 56 / 0.82);
+    background: rgb(18 51 45 / 0.9);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 var(--linha);
+    border-bottom: 3px solid var(--c-verde);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.6);
+    transition: background 0.3s ease;
+  }
+  .topbar.is-solid {
+    --selo: 96px;
+    background: rgb(18 51 45 / 0.96);
   }
   .topbar-in {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 5.5rem;
-    transition: height 0.3s ease;
+    height: var(--barra);
   }
-  .topbar.is-solid .topbar-in {
-    height: 4.5rem;
-  }
+  /* Selo "suspenso": metade na testeira, metade para fora */
   .brand {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    align-self: stretch;
+    padding-left: calc(var(--selo) + 0.9rem);
     text-decoration: none;
+    transition: padding 0.3s ease;
   }
   .brand img {
-    width: 72px;
+    position: absolute;
+    left: 0;
+    top: calc(var(--barra) - var(--selo) * 0.5);
+    width: var(--selo);
     height: auto;
-    filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35));
-    transition: width 0.3s ease;
+    filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.45));
+    transition: width 0.3s ease, top 0.3s ease, transform 0.3s ease;
   }
-  .topbar.is-solid .brand img {
-    width: 54px;
+  .brand:hover img {
+    transform: translateY(-3px) rotate(-3deg);
   }
   .brand-name {
     font-family: var(--f-display);
@@ -1441,11 +1449,12 @@ const ext = (href: string) => /^https?:/.test(href);
     .skip-intro {
       top: 6.25rem;
     }
-    .brand img {
-      width: 58px;
+    .topbar {
+      --barra: 4rem;
+      --selo: 84px;
     }
-    .topbar.is-solid .brand img {
-      width: 46px;
+    .topbar.is-solid {
+      --selo: 70px;
     }
   }
 
