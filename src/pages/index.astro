@@ -361,6 +361,13 @@ const ext = (href: string) => /^https?:/.test(href);
                       <div class="ipod-player"><div data-spotify></div></div>
                     </div>
 
+                    <!-- Pede o aceite de cookies antes de carregar YouTube/Spotify -->
+                    <div class="ip-view ip-msg" data-view="cookies">
+                      <p class="ip-msg-t">Libera os cookies?</p>
+                      <p class="ip-msg-s">O player usa YouTube e Spotify. Aceite os cookies no aviso abaixo para tocar.</p>
+                      <a href="/politica-de-privacidade">Saiba mais ↗</a>
+                    </div>
+
                     <!-- Aviso quando o player é bloqueado -->
                     <div class="ip-view ip-msg" data-view="msg">
                       <p class="ip-msg-t">Não deu pra tocar aqui</p>
@@ -556,7 +563,11 @@ const ext = (href: string) => /^https?:/.test(href);
       <p class="display footer-big" set:html={destaque(rodape.frase)} />
     </div>
     <div class="wrap footer-base">
-      <p class="mono footer-meta">© {ano} {site.nome}</p>
+      <p class="mono footer-meta">
+        © {ano} {site.nome}
+        <span aria-hidden="true">·</span> <a href="/politica-de-privacidade">Política de privacidade</a>
+        <span aria-hidden="true">·</span> <a href="#" data-cookies-abrir>Cookies</a>
+      </p>
       <a class="footer-credito" href={rodape.credito.href} target="_blank" rel="noopener">
         <span class="mono footer-credito-txt">{rodape.credito.texto}</span>
         <img
@@ -672,6 +683,7 @@ const ext = (href: string) => /^https?:/.test(href);
       spotify: $("[data-view=spotify]"),
       menu: $("[data-view=menu]"),
       msg: $("[data-view=msg]"),
+      cookies: $("[data-view=cookies]"),
     };
     const items = [...stage.querySelectorAll<HTMLElement>("[data-ip-list] li")];
     const elStatus = $("[data-ip-status]");
@@ -685,7 +697,7 @@ const ext = (href: string) => /^https?:/.test(href);
     const elVolBar = $("[data-ip-volbar]");
     const wheel = $("[data-wheel]");
 
-    let view: "menu" | "now" | "spotify" | "msg" = "menu";
+    let view: "menu" | "now" | "spotify" | "msg" | "cookies" = "menu";
     let sel = 0; // item selecionado no menu
     let fonte: "yt" | "spotify" | null = null; // o que está tocando
     let yt: any = null;
@@ -719,8 +731,9 @@ const ext = (href: string) => /^https?:/.test(href);
       views.menu.classList.toggle("is-on", v === "menu");
       views.spotify.classList.toggle("is-on", v === "spotify");
       views.msg.classList.toggle("is-on", v === "msg");
+      views.cookies.classList.toggle("is-on", v === "cookies");
       elStatus.textContent =
-        v === "menu" ? "Músicas" : v === "spotify" ? "Spotify" : v === "msg" ? "Ops" : "Tocando";
+        v === "menu" ? "Músicas" : v === "spotify" ? "Spotify" : v === "msg" ? "Ops" : v === "cookies" ? "Cookies" : "Tocando";
     };
 
     const falhou = () => {
@@ -829,7 +842,23 @@ const ext = (href: string) => /^https?:/.test(href);
       elProg.style.width = dur ? `${(cur / dur) * 100}%` : "0";
     }, 500);
 
+    /* Players de terceiros só depois do aceite de cookies */
+    const comCookies = (fn: () => void) => {
+      const c = (window as any).bdpCookies;
+      if (!c || c.aceito()) return fn();
+      mostrar("cookies");
+      c.abrir();
+      window.addEventListener(
+        "bdp:cookies",
+        (e: Event) => {
+          if ((e as CustomEvent).detail === "aceito") fn();
+        },
+        { once: true }
+      );
+    };
+
     const tocarFaixa = (i: number) => {
+      if (!(window as any).bdpCookies?.aceito?.() && !ytPronto) return comCookies(() => tocarFaixa(i));
       pausarSpotify();
       fonte = "yt";
       mostrar("now");
@@ -851,6 +880,7 @@ const ext = (href: string) => /^https?:/.test(href);
       if (spotify && !spotifyPausado) spotify.pause();
     };
     const abrirSpotify = () => {
+      if (!(window as any).bdpCookies?.aceito?.() && !spotify) return comCookies(abrirSpotify);
       if (ytPronto) yt.pauseVideo();
       fonte = "spotify";
       mostrar("spotify");
@@ -890,7 +920,7 @@ const ext = (href: string) => /^https?:/.test(href);
       stage.classList.add("is-engaged");
       clique();
       if (a === "menu") {
-        if (view === "msg") mostrar("menu");
+        if (view === "msg" || view === "cookies") mostrar("menu");
         else if (view === "menu") {
           if (fonte) mostrar(fonte === "spotify" ? "spotify" : "now");
         } else mostrar("menu");
@@ -2647,6 +2677,13 @@ const ext = (href: string) => /^https?:/.test(href);
   }
   .footer-meta {
     color: var(--muted);
+  }
+  .footer-meta a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .footer-meta a:hover {
+    color: var(--creme);
   }
   .footer-base {
     display: flex;

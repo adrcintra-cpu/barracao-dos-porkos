@@ -50,5 +50,53 @@ const ogImage = Astro.site ? new URL(image, Astro.site) : image;
   </head>
   <body>
     <slot />
+
+    <!-- Aviso de cookies (LGPD) -->
+    <div class="cookies" data-cookies hidden role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+      <p class="cookies-txt">
+        <strong class="mono">Cookies</strong>
+        Usamos o armazenamento do navegador só para lembrar a sua escolha. O player do iPod carrega
+        YouTube e Spotify, que usam cookies próprios — eles só são ativados se você aceitar.
+        <a href="/politica-de-privacidade">Política de privacidade</a>
+      </p>
+      <div class="cookies-acoes">
+        <button type="button" class="btn btn--ghost cookies-btn" data-cookies-recusar>Só essenciais</button>
+        <button type="button" class="btn cookies-btn" data-cookies-aceitar>Aceitar</button>
+      </div>
+    </div>
+    <script>
+      const CHAVE = "bdp-cookies";
+      const box = document.querySelector<HTMLElement>("[data-cookies]");
+      const ler = () => {
+        try { return localStorage.getItem(CHAVE); } catch { return null; }
+      };
+      const gravar = (v: string) => {
+        try { localStorage.setItem(CHAVE, v); } catch {}
+      };
+      const abrir = () => box && (box.hidden = false);
+      const fechar = () => box && (box.hidden = true);
+      const w = window as any;
+      w.bdpCookies = {
+        aceito: () => ler() === "aceito",
+        abrir,
+      };
+      if (!ler()) abrir();
+      box?.querySelector("[data-cookies-aceitar]")?.addEventListener("click", () => {
+        gravar("aceito");
+        fechar();
+        window.dispatchEvent(new CustomEvent("bdp:cookies", { detail: "aceito" }));
+      });
+      box?.querySelector("[data-cookies-recusar]")?.addEventListener("click", () => {
+        gravar("essenciais");
+        fechar();
+        window.dispatchEvent(new CustomEvent("bdp:cookies", { detail: "essenciais" }));
+      });
+      document.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("[data-cookies-abrir]")) {
+          e.preventDefault();
+          abrir();
+        }
+      });
+    </script>
   </body>
 </html>

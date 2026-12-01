@@ -1,0 +1,220 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, contato } from "../data/conteudo";
+
+const atualizado = "1º de dezembro de 2026";
+const email = contato.formulario.para;
+---
+
+<Layout
+  title={`Política de privacidade — ${site.nome}`}
+  description="Como o site do Barracão dos Porkos trata dados e cookies."
+>
+  <header class="pp-top">
+    <div class="wrap pp-top-in">
+      <a href="/" class="pp-voltar mono">← Voltar ao site</a>
+      <a href="/" aria-label={`${site.nome} — início`}>
+        <img src="/media/selo-sm.webp" alt="" width="64" height="66" />
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap pp">
+    <p class="sec-head mono"><span class="n">[ LGPD ]</span>Privacidade</p>
+    <h1 class="display pp-h1">Política de <span class="neon">privacidade</span>.</h1>
+    <p class="pp-meta mono">Atualizada em {atualizado}</p>
+
+    <section>
+      <h2>1. Quem somos</h2>
+      <p>
+        Este site é do <strong>Barracão dos Porkos</strong>, um grupo de amigos palmeirenses de
+        Limeira/Pires (SP). Não somos uma torcida organizada nem uma empresa, e o site é
+        institucional: não tem cadastro, login, loja nem área de membros.
+      </p>
+      <p>
+        Dúvidas sobre esta política ou sobre seus dados: <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Quais dados tratamos</h2>
+      <ul>
+        <li>
+          <strong>Formulário de contato.</strong> O formulário não envia nem guarda nada no nosso
+          site: ele só abre o seu programa de e-mail com a mensagem pronta. Nome, e-mail e mensagem
+          chegam até nós apenas se você enviar esse e-mail, e são usados só para responder.
+        </li>
+        <li>
+          <strong>Dados técnicos de acesso.</strong> O site é hospedado na Vercel, que registra dados
+          técnicos (como endereço IP, navegador e páginas acessadas) para entregar o site e manter a
+          segurança. Não usamos ferramentas de análise, rastreamento ou publicidade.
+        </li>
+        <li>
+          <strong>Sua escolha sobre cookies.</strong> Guardamos no seu navegador (armazenamento
+          local) se você aceitou ou não os cookies, para não perguntar de novo.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Cookies e serviços de terceiros</h2>
+      <p>O site não cria cookies próprios de rastreamento. Alguns serviços externos podem usar os deles:</p>
+      <div class="pp-tabela" role="region" aria-label="Serviços de terceiros" tabindex="0">
+        <table>
+          <thead>
+            <tr><th>Serviço</th><th>Para quê</th><th>Quando é carregado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>YouTube (Google)</td><td>Tocar as músicas no iPod da Rádio Barracão</td><td>Só se você aceitar os cookies e der play</td></tr>
+            <tr><td>Spotify</td><td>Tocar o Palestrino AC no iPod</td><td>Só se você aceitar os cookies e abrir o Spotify</td></tr>
+            <tr><td>Google Fonts</td><td>Carregar as fontes do site</td><td>Sempre (não grava cookies)</td></tr>
+            <tr><td>Vercel</td><td>Hospedagem do site</td><td>Sempre (essencial)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Os links para Instagram, YouTube, Spotify, Palmeiras e parceiros levam a sites externos, que
+        têm políticas próprias. Os próximos jogos são consultados pelo nosso servidor no site oficial
+        do Palmeiras, sem enviar nenhum dado seu.
+      </p>
+      <p>
+        Você pode mudar sua escolha quando quiser:
+        <a href="#" data-cookies-abrir>abrir preferências de cookies</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Compartilhamento</h2>
+      <p>
+        Não vendemos nem compartilhamos seus dados. Eles só passam pelos serviços listados acima,
+        na medida necessária para o site funcionar.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Seus direitos (LGPD)</h2>
+      <p>
+        Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir para confirmar se
+        temos dados seus, acessá-los, corrigi-los, apagá-los ou revogar um consentimento. Basta
+        escrever para <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Mudanças</h2>
+      <p>
+        Se esta política mudar, a versão nova fica publicada nesta página, com a data de
+        atualização no topo.
+      </p>
+    </section>
+
+    <p class="pp-fim"><a href="/" class="btn btn--ghost">Voltar ao site <span class="arrow">→</span></a></p>
+  </main>
+</Layout>
+
+<style>
+  .pp-top {
+    border-bottom: 3px solid var(--c-verde);
+    background: var(--bg-2);
+  }
+  .pp-top-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .pp-top img {
+    display: block;
+    width: 52px;
+    height: auto;
+  }
+  .pp-voltar {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .pp-voltar:hover {
+    color: var(--creme);
+  }
+  .pp {
+    max-width: 820px;
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .pp section {
+    padding: 0;
+    margin-top: 2.5rem;
+  }
+  .pp-h1 {
+    margin: 1rem 0 0.5rem;
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    line-height: 0.95;
+  }
+  .pp-meta {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  .pp h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .pp p,
+  .pp li {
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .pp strong {
+    color: var(--creme);
+  }
+  .pp a:not(.btn) {
+    color: var(--cerveja);
+    text-underline-offset: 3px;
+  }
+  .pp ul {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.2rem;
+  }
+  .pp-tabela {
+    overflow-x: auto;
+    margin: 1rem 0;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+  }
+  .pp table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .pp th,
+  .pp td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linha);
+    color: var(--muted);
+  }
+  .pp th {
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cerveja);
+  }
+  .pp tr:last-child td {
+    border-bottom: 0;
+  }
+  .pp td:first-child {
+    color: var(--creme);
+    white-space: nowrap;
+  }
+  .pp-fim {
+    margin-top: 3rem;
+  }
+</style>
