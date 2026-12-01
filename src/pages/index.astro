@@ -259,7 +259,7 @@ const ext = (href: string) => /^https?:/.test(href);
           {facaParte.passos.map((p, i) => (
             <li class="card" data-reveal style={`--d:${i * 0.12}s`}>
               <div class="card-top">
-                <span class="display card-n">{p.n}</span>
+                <span class:list={["display card-n", { "card-n--inf": p.n === "∞" }]}>{p.n}</span>
                 <span class="tag">[ {p.tag} ]</span>
               </div>
               <h3 class="display" set:html={destaque(p.titulo)} />
@@ -1765,6 +1765,12 @@ const ext = (href: string) => /^https?:/.test(href);
     font-size: 3.2rem;
     line-height: 1;
     color: var(--vermelho);
+  }
+  .card-n--inf {
+    font-family: var(--f-body);
+    font-weight: 600;
+    font-size: 1.9em;
+    line-height: 0.6;
   }
   .card h3 {
     font-size: 1.9rem;
