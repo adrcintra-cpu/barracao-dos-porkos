@@ -134,6 +134,7 @@ export const parceiros = {
     { nome: "OXYCOM", logo: "/media/parceiros/oxycom.svg" },
     { nome: "Gazzotto Rural Pride BBQ", logo: "/media/parceiros/gazotto.svg" },
     { nome: "Titanium", logo: "/media/parceiros/titanium.svg" },
+    { nome: "Villa Aparecida Panetteria", logo: "/media/parceiros/villa-aparecida.svg" },
   ] as { nome: string; logo?: string; href?: string }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
