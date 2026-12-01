@@ -449,26 +449,20 @@ const ext = (href: string) => /^https?:/.test(href);
           </div>
           <form
             class="form"
-            action={contato.formulario.endpoint}
-            method="POST"
+            action={`mailto:${contato.formulario.para}`}
+            method="post"
+            enctype="text/plain"
             data-form
-            data-ajax={contato.formulario.endpoint}
-            data-ok={contato.formulario.sucesso}
-            data-erro={contato.formulario.erro}
+            data-para={contato.formulario.para}
+            data-assunto={contato.formulario.assunto}
+            data-aviso={contato.formulario.aviso}
             data-reveal
             style="--d:.15s"
           >
-            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="form-row">
-              <label class="field">
-                <span class="mono">Nome</span>
-                <input type="text" name="nome" required autocomplete="name" />
-              </label>
-              <label class="field">
-                <span class="mono">E-mail</span>
-                <input type="email" name="email" required autocomplete="email" />
-              </label>
-            </div>
+            <label class="field">
+              <span class="mono">Nome</span>
+              <input type="text" name="nome" required autocomplete="name" />
+            </label>
             <label class="field">
               <span class="mono">WhatsApp <em>(opcional)</em></span>
               <input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" />
@@ -478,11 +472,16 @@ const ext = (href: string) => /^https?:/.test(href);
               <textarea name="mensagem" rows="5" required></textarea>
             </label>
             <div class="form-foot">
-              <button class="btn" type="submit" data-enviar>
+              <button class="btn" type="submit">
                 {contato.formulario.botao} <span class="arrow" aria-hidden="true">→</span>
               </button>
               <p class="form-status mono" role="status" aria-live="polite" data-status></p>
             </div>
+            <p class="form-alt">
+              {contato.formulario.alternativa}{" "}
+              <a href={`mailto:${contato.formulario.para}`}>{contato.formulario.para}</a>
+              <button type="button" class="form-copiar mono" data-copiar={contato.formulario.para}>Copiar</button>
+            </p>
           </form>
           {contato.canais.length > 0 && <ul class="canais">
             {contato.canais.map((c, i) => (
@@ -967,40 +966,32 @@ const ext = (href: string) => /^https?:/.test(href);
     }
   }
 
-  /* ---------- Formulário de contato (envio sem sair da página) ---------- */
+  /* ---------- Formulário de contato: abre o app de e-mail com a mensagem pronta ---------- */
   const form = document.querySelector<HTMLFormElement>("[data-form]");
   if (form) {
     const status = form.querySelector<HTMLElement>("[data-status]")!;
-    const botao = form.querySelector<HTMLButtonElement>("[data-enviar]")!;
-    const enviado = new URLSearchParams(location.search).get("enviado");
-    if (enviado) {
-      status.textContent = (enviado === "1" ? form.dataset.ok : form.dataset.erro) || "";
-      status.className = "form-status mono " + (enviado === "1" ? "ok" : "erro");
-    }
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const dados = Object.fromEntries(new FormData(form).entries());
-      if (dados._honey) return; // robô
-      botao.disabled = true;
-      status.className = "form-status mono";
-      status.textContent = "Enviando…";
+      const d = new FormData(form);
+      const nome = String(d.get("nome") || "").trim();
+      const whats = String(d.get("whatsapp") || "").trim();
+      const msg = String(d.get("mensagem") || "").trim();
+      const corpo = `${msg}\n\n—\nNome: ${nome}` + (whats ? `\nWhatsApp: ${whats}` : "");
+      const assunto = `${form.dataset.assunto} (${nome})`;
+      window.location.href =
+        `mailto:${form.dataset.para}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+      status.textContent = form.dataset.aviso || "";
+      status.className = "form-status mono ok";
+    });
+    const copiar = form.querySelector<HTMLButtonElement>("[data-copiar]");
+    copiar?.addEventListener("click", async () => {
       try {
-        const r = await fetch(form.dataset.ajax!, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(dados),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.ok) throw new Error(j.message || "falha");
-        form.reset();
-        status.textContent = form.dataset.ok || "";
-        status.className = "form-status mono ok";
+        await navigator.clipboard.writeText(copiar.dataset.copiar || "");
+        copiar.textContent = "Copiado!";
       } catch {
-        status.textContent = form.dataset.erro || "";
-        status.className = "form-status mono erro";
-      } finally {
-        botao.disabled = false;
+        copiar.textContent = "Selecione e copie";
       }
+      setTimeout(() => (copiar.textContent = "Copiar"), 2000);
     });
   }
 
@@ -2419,6 +2410,31 @@ const ext = (href: string) => /^https?:/.test(href);
   }
   .form-status.ok {
     color: var(--cerveja);
+  }
+  .form-alt {
+    margin-top: 0.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linha);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .form-alt a {
+    color: var(--creme);
+    text-underline-offset: 3px;
+  }
+  .form-copiar {
+    margin-left: 0.5rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.65rem;
+    cursor: pointer;
+  }
+  .form-copiar:hover {
+    color: var(--cerveja);
+    border-color: var(--cerveja);
   }
   .form-status.erro {
     color: var(--vermelho);
