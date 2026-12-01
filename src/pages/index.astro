@@ -449,18 +449,15 @@ const ext = (href: string) => /^https?:/.test(href);
           </div>
           <form
             class="form"
-            action={`https://formsubmit.co/${contato.formulario.destino}`}
+            action={contato.formulario.endpoint}
             method="POST"
             data-form
-            data-ajax={`https://formsubmit.co/ajax/${contato.formulario.destino}`}
+            data-ajax={contato.formulario.endpoint}
             data-ok={contato.formulario.sucesso}
             data-erro={contato.formulario.erro}
             data-reveal
             style="--d:.15s"
           >
-            <input type="hidden" name="_subject" value={contato.formulario.assunto} />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value={contato.formulario.voltarPara} />
             <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-row">
               <label class="field">
@@ -975,15 +972,15 @@ const ext = (href: string) => /^https?:/.test(href);
   if (form) {
     const status = form.querySelector<HTMLElement>("[data-status]")!;
     const botao = form.querySelector<HTMLButtonElement>("[data-enviar]")!;
-    if (new URLSearchParams(location.search).get("enviado") === "1") {
-      status.textContent = form.dataset.ok || "";
-      status.className = "form-status mono ok";
+    const enviado = new URLSearchParams(location.search).get("enviado");
+    if (enviado) {
+      status.textContent = (enviado === "1" ? form.dataset.ok : form.dataset.erro) || "";
+      status.className = "form-status mono " + (enviado === "1" ? "ok" : "erro");
     }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const dados = Object.fromEntries(new FormData(form).entries());
       if (dados._honey) return; // robô
-      delete dados._next;
       botao.disabled = true;
       status.className = "form-status mono";
       status.textContent = "Enviando…";
@@ -994,7 +991,7 @@ const ext = (href: string) => /^https?:/.test(href);
           body: JSON.stringify(dados),
         });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || "falha");
+        if (!r.ok || !j.ok) throw new Error(j.message || "falha");
         form.reset();
         status.textContent = form.dataset.ok || "";
         status.className = "form-status mono ok";

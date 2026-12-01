@@ -183,12 +183,10 @@ export const contato = {
   // Só aparecem os canais preenchidos. Ex.:
   // { rotulo: "WhatsApp", valor: "(11) 9xxxx-xxxx", href: "https://wa.me/5511..." }
   canais: [] as { rotulo: string; valor: string; href: string }[],
-  // Formulário (FormSubmit): as mensagens chegam no e-mail abaixo.
-  // Depois de ativar, dá para trocar o e-mail pelo código aleatório que o FormSubmit envia.
+  // Formulário: enviado pela função /api/contato (Resend) para o e-mail definido
+  // na variável CONTATO_PARA da Vercel (padrão: andre@andrecintra.com.br).
   formulario: {
-    destino: "andre@andrecintra.com.br",
-    assunto: "Novo contato pelo site — Barracão dos Porkos",
-    voltarPara: "https://barracao-dos-porkos.vercel.app/?enviado=1#contato",
+    endpoint: "/api/contato",
     botao: "Enviar mensagem",
     sucesso: "Mensagem enviada! Logo a porcada te responde. Avanti!",
     erro: "Não deu pra enviar agora. Tenta de novo em instantes.",
