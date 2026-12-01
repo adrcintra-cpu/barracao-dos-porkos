@@ -1407,7 +1407,7 @@ const ext = (href: string) => /^https?:/.test(href);
   }
   .hud-br {
     bottom: 2rem;
-    right: var(--pad);
+    right: calc(var(--pad) + 76px); /* espaço para o WhatsApp suspenso */
   }
   .skip-intro {
     position: absolute;
