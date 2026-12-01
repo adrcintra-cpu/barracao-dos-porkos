@@ -259,7 +259,13 @@ const ext = (href: string) => /^https?:/.test(href);
           {facaParte.passos.map((p, i) => (
             <li class="card" data-reveal style={`--d:${i * 0.12}s`}>
               <div class="card-top">
-                <span class:list={["display card-n", { "card-n--inf": p.n === "∞" }]}>{p.n}</span>
+                {p.n === "∞" ? (
+                  <span class="display card-n card-n--inf" aria-label="infinito">
+                    <svg viewBox="0 0 100 50" aria-hidden="true"><path d="M50 25 C40 8 30 6 24 6 A19 19 0 0 0 24 44 C30 44 40 42 50 25 C60 8 70 6 76 6 A19 19 0 0 1 76 44 C70 44 60 42 50 25 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" /></svg>
+                  </span>
+                ) : (
+                  <span class="display card-n">{p.n}</span>
+                )}
                 <span class="tag">[ {p.tag} ]</span>
               </div>
               <h3 class="display" set:html={destaque(p.titulo)} />
@@ -1767,10 +1773,14 @@ const ext = (href: string) => /^https?:/.test(href);
     color: var(--vermelho);
   }
   .card-n--inf {
-    display: inline-block;
-    transform: scale(2.1);
-    transform-origin: left center;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    height: 1em;
+  }
+  .card-n--inf svg {
+    width: 1.6em;
+    height: 0.8em;
+    overflow: visible;
   }
   .card h3 {
     font-size: 1.9rem;
