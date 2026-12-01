@@ -172,7 +172,7 @@ export const parceiros = {
     { nome: "Titanium", logo: "/media/parceiros/titanium.svg", href: "https://titaniumm.com.br" },
     { nome: "Villa Aparecida Panetteria", logo: "/media/parceiros/villa-aparecida.svg", escala: 1.5, href: "https://www.instagram.com/padariavillaaparecida" },
     { nome: "TechBrisa Climatização", logo: "/media/parceiros/techbrisa.svg", escala: 1.3 },
-    { nome: "OxyHub", logo: "/media/parceiros/oxyhub.svg", escala: 1.2, href: "https://oxyhub.com.br" },
+    { nome: "Carro Velho Gastrobar", logo: "/media/parceiros/carro-velho.svg", escala: 1.6 },
   ] as { nome: string; logo?: string; href?: string; escala?: number }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
