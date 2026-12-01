@@ -130,7 +130,9 @@ export const parceiros = {
   texto:
     "Amigos e parceiros que compartilham da nossa paixão e ajudam a manter viva a tradição do Barracão dos Porkos.",
   // Adicione logos em /public/parceiros/ e preencha { nome, logo, href }
-  lista: [] as { nome: string; logo?: string; href?: string }[],
+  lista: [
+    { nome: "OXYCOM", logo: "/media/parceiros/oxycom.svg" },
+  ] as { nome: string; logo?: string; href?: string }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
 

@@ -370,15 +370,22 @@ const ext = (href: string) => /^https?:/.test(href);
         <p class="sec-txt" data-reveal style="--d:.1s">{parceiros.texto}</p>
         <ul class="logos">
           {parceiros.lista.map((p, i) => (
-            <li data-reveal style={`--d:${i * 0.06}s`}>
-              <a href={p.href ?? "#"} target="_blank" rel="noopener">
-                {p.logo ? <img src={p.logo} alt={p.nome} loading="lazy" /> : <span>{p.nome}</span>}
-              </a>
+            <li class="parceiro" data-reveal style={`--d:${i * 0.06}s`}>
+              <span class="tag">[ {String(i + 1).padStart(2, "0")} ]</span>
+              {p.href ? (
+                <a href={p.href} target="_blank" rel="noopener">
+                  {p.logo ? <img src={p.logo} alt={p.nome} loading="lazy" /> : <span>{p.nome}</span>}
+                </a>
+              ) : p.logo ? (
+                <img src={p.logo} alt={p.nome} loading="lazy" />
+              ) : (
+                <span class="mono">{p.nome}</span>
+              )}
             </li>
           ))}
           {Array.from({ length: slotsParceiros }, (_, i) => (
             <li class="slot" data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="tag">[ {String(i + 1).padStart(2, "0")} ]</span>
+              <span class="tag">[ {String(parceiros.lista.length + i + 1).padStart(2, "0")} ]</span>
               <span class="mono">Em breve</span>
             </li>
           ))}
@@ -2068,15 +2075,14 @@ const ext = (href: string) => /^https?:/.test(href);
     text-decoration: none;
   }
   .logos img {
+    width: min(72%, 220px);
     max-height: 64px;
-    width: auto;
-    filter: grayscale(1) brightness(1.6);
-    opacity: 0.8;
-    transition: filter 0.3s, opacity 0.3s;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s;
   }
   .logos a:hover img {
-    filter: none;
-    opacity: 1;
+    transform: scale(1.04);
   }
   .slot .mono {
     color: var(--muted);
