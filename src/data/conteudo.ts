@@ -173,4 +173,5 @@ export const rodape = {
   tagline:
     "Amizade que virou família. Futebol que virou tradição. Palmeiras que virou religião.",
   frase: "Avanti, *Palestra!*",
+  credito: { texto: "Desenvolvido por", nome: "OXYCOM", href: "https://oxycom.tech" },
 };
