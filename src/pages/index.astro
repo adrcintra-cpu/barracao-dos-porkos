@@ -14,6 +14,7 @@ import {
   rodape,
   galeria,
   maiorCampeao,
+  jogos,
 } from "../data/conteudo";
 import { destaque, palavras, semMarcas } from "../lib/destaque";
 
@@ -157,10 +158,31 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
+    <!-- 03 — PRÓXIMOS JOGOS -->
+    <section id={jogos.id} class="jogos" data-jogos data-endpoint={jogos.endpoint} data-vazio={jogos.semJogos}>
+      <div class="wrap">
+        <p class="sec-head mono"><span class="n">[ 03 ]</span>{jogos.label}</p>
+        <div class="jogos-head">
+          <div>
+            <h2 class="display h2" data-reveal set:html={destaque(jogos.titulo)} />
+            <p class="sec-txt" data-reveal style="--d:.1s">{jogos.texto}</p>
+          </div>
+          <a class="btn btn--ghost" href={jogos.calendario.href} target="_blank" rel="noopener" data-reveal>
+            {jogos.calendario.label} <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <ol class="jogos-lista" data-jogos-lista aria-busy="true">
+          {[0, 1, 2].map(() => <li class="jogo jogo--carregando" aria-hidden="true"></li>)}
+        </ol>
+        <p class="jogos-fonte mono">{jogos.fonte}</p>
+      </div>
+    </section>
+
+
     <!-- 03 — AMOR AO PALESTRA -->
     <section id="amor-ao-palestra" class="amor">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 03 ]</span>{amorAoPalestra.label}</p>
+        <p class="sec-head mono"><span class="n">[ 04 ]</span>{amorAoPalestra.label}</p>
         <div class="amor-grid">
           <div class="amor-copy">
             <p class="display manifesto" data-split aria-label={semMarcas(amorAoPalestra.manifesto)}>
@@ -232,7 +254,7 @@ const ext = (href: string) => /^https?:/.test(href);
         decoding="async"
       />
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 04 ]</span>{facaParte.label}</p>
+        <p class="sec-head mono"><span class="n">[ 05 ]</span>{facaParte.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(facaParte.titulo)} />
         <ol class="cards">
           {facaParte.passos.map((p, i) => (
@@ -253,7 +275,7 @@ const ext = (href: string) => /^https?:/.test(href);
     <!-- 05 — FOTOS -->
     <section id={galeria.id} class="galeria">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 05 ]</span>{galeria.label}</p>
+        <p class="sec-head mono"><span class="n">[ 06 ]</span>{galeria.label}</p>
         <div class="galeria-head">
           <div>
             <h2 class="display h2" data-reveal set:html={destaque(galeria.titulo)} />
@@ -279,7 +301,7 @@ const ext = (href: string) => /^https?:/.test(href);
     <!-- 06 — RÁDIO BARRACÃO -->
     <section id="radio" class="radio">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 06 ]</span>{radio.label}</p>
+        <p class="sec-head mono"><span class="n">[ 07 ]</span>{radio.label}</p>
         <div class="radio-panel" data-reveal>
           <div class="radio-head">
             <span class="onair mono"><span class="rec" aria-hidden="true"></span>No ar</span>
@@ -393,7 +415,7 @@ const ext = (href: string) => /^https?:/.test(href);
     <!-- 07 — PARCEIROS -->
     <section id="parceiros" class="parc">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 07 ]</span>{parceiros.label}</p>
+        <p class="sec-head mono"><span class="n">[ 08 ]</span>{parceiros.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(parceiros.titulo)} />
         <p class="sec-txt" data-reveal style="--d:.1s">{parceiros.texto}</p>
         <ul class="logos">
@@ -422,7 +444,7 @@ const ext = (href: string) => /^https?:/.test(href);
     <!-- 08 — REDES SOCIAIS -->
     <section id="redes" class="redes">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 08 ]</span>{redes.label}</p>
+        <p class="sec-head mono"><span class="n">[ 09 ]</span>{redes.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(redes.titulo)} />
         <p class="sec-txt" data-reveal style="--d:.1s">{redes.texto}</p>
         <ul class="redes-list">
@@ -442,7 +464,7 @@ const ext = (href: string) => /^https?:/.test(href);
     <!-- 09 — CONTATO -->
     <section id="contato" class="contato">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 09 ]</span>{contato.label}</p>
+        <p class="sec-head mono"><span class="n">[ 10 ]</span>{contato.label}</p>
         <div class="contato-grid">
           <div>
             <h2 class="display h2" data-reveal set:html={destaque(contato.titulo)} />
@@ -997,6 +1019,70 @@ const ext = (href: string) => /^https?:/.test(href);
     });
   }
 
+  /* ---------- Próximos jogos (lidos de /api/jogos) ---------- */
+  const secJogos = document.querySelector<HTMLElement>("[data-jogos]");
+  if (secJogos) {
+    const lista = secJogos.querySelector<HTMLOListElement>("[data-jogos-lista]")!;
+    const el = (tag: string, cls?: string, texto?: string) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (texto) e.textContent = texto;
+      return e;
+    };
+    const time = (t: { nome: string; escudo: string; placar: string }) => {
+      const box = el("span", "jogo-time");
+      if (t.escudo) {
+        const img = el("img") as HTMLImageElement;
+        img.src = t.escudo;
+        img.alt = "";
+        img.width = 44;
+        img.height = 44;
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        box.append(img);
+      }
+      box.append(el("span", "", t.nome));
+      if (t.placar) box.append(el("span", "jogo-placar", t.placar));
+      return box;
+    };
+    const vazio = () => {
+      lista.replaceChildren(el("li", "jogos-vazio", secJogos.dataset.vazio || ""));
+    };
+    fetch(secJogos.dataset.endpoint!, { headers: { Accept: "application/json" } })
+      .then((r) => r.json())
+      .then((d) => {
+        const js = (d && d.jogos) || [];
+        if (!js.length) return vazio();
+        lista.replaceChildren(
+          ...js.map((j: any) => {
+            const li = el("li", "jogo");
+            const times = el("div", "jogo-times");
+            times.append(time(j.mandante), el("span", "jogo-x", "x"), time(j.visitante));
+            const data = el("div", "jogo-data");
+            data.append(el("span", "mono", j.dia), el("strong", "", j.data));
+            const info = el("div", "jogo-info");
+            info.append(el("strong", "", j.hora), el("span", "", j.estadio));
+            const camp = el("div", "jogo-camp");
+            camp.append(el("b", "", j.campeonato));
+            if (j.rodada) camp.append(el("span", "mono", j.rodada));
+            if (j.transmissao) camp.append(el("span", "jogo-tv", "Onde assistir: " + j.transmissao));
+            li.append(times, data, info, camp);
+            if (j.link) {
+              const a = el("a", "jogo-link", "Ver jogo ↗") as HTMLAnchorElement;
+              a.href = j.link;
+              a.target = "_blank";
+              a.rel = "noopener";
+              a.setAttribute("aria-label", `${j.mandante.nome} x ${j.visitante.nome} no site do Palmeiras`);
+              li.append(a);
+            }
+            return li;
+          })
+        );
+      })
+      .catch(vazio)
+      .finally(() => lista.removeAttribute("aria-busy"));
+  }
+
   /* ---------- Texto palavra a palavra ---------- */
   document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
     if (el.querySelector(".w")) return; // já dividido no servidor
@@ -1425,6 +1511,172 @@ const ext = (href: string) => /^https?:/.test(href);
       border-top: 1px solid var(--linha);
       margin-top: 1.75rem;
     }
+  }
+
+  /* ---------- 03 Próximos jogos ---------- */
+  .jogos {
+    background: var(--bg-2);
+  }
+  .jogos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .jogos-lista {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    display: grid;
+    gap: 12px;
+  }
+  .jogo {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1.6fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--linha);
+    border-radius: 18px;
+    background: var(--bg);
+    transition: border-color 0.3s;
+  }
+  .jogo:hover {
+    border-color: rgb(226 250 87 / 0.5);
+  }
+  .jogo--carregando {
+    min-height: 96px;
+    background: linear-gradient(90deg, var(--bg) 0%, rgb(254 254 254 / 0.05) 50%, var(--bg) 100%) 0 0 / 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  @keyframes shimmer {
+    to { background-position: -200% 0; }
+  }
+  .jogo-times {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+  .jogo-time {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    font-family: var(--f-display);
+    text-transform: uppercase;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .jogo-time:last-child {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  .jogo-time img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex: none;
+  }
+  .jogo-time span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .jogo-x {
+    color: var(--cerveja);
+    font-family: var(--f-mono);
+    font-size: 0.8rem;
+  }
+  .jogo-placar {
+    font-family: var(--f-display);
+    font-size: 1.4rem;
+    color: var(--cerveja);
+  }
+  .jogo-data {
+    display: grid;
+    line-height: 1;
+  }
+  .jogo-data .mono {
+    color: var(--muted);
+  }
+  .jogo-data strong {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    color: var(--cerveja);
+  }
+  .jogo-info {
+    display: grid;
+    gap: 0.2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .jogo-info strong {
+    color: var(--creme);
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .jogo-camp {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.95rem;
+  }
+  .jogo-camp b {
+    font-weight: 600;
+  }
+  .jogo-camp .mono,
+  .jogo-tv {
+    color: var(--muted);
+  }
+  .jogo-tv {
+    font-size: 0.8rem;
+  }
+  .jogo-link {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cerveja);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jogo-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .jogos-vazio {
+    padding: 1.5rem;
+    border: 1px dashed var(--linha);
+    border-radius: 18px;
+    color: var(--muted);
+  }
+  .jogos-fonte {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    opacity: 0.7;
+  }
+  @media (max-width: 1000px) {
+    .jogo {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "times times"
+        "data info"
+        "camp camp"
+        "link link";
+      gap: 0.9rem 1.25rem;
+    }
+    .jogo-times { grid-area: times; }
+    .jogo-data { grid-area: data; }
+    .jogo-info { grid-area: info; }
+    .jogo-camp { grid-area: camp; }
+    .jogo-link { grid-area: link; }
+    .jogo-time { font-size: 1.1rem; }
+    .jogo-time img { width: 36px; height: 36px; }
   }
 
   /* ---------- 02 Amor ao Palestra ---------- */

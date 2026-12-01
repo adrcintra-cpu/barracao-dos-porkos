@@ -21,6 +21,7 @@ export const site = {
 
 export const nav = [
   { id: "nossa-historia", label: "Nossa história" },
+  { id: "jogos", label: "Jogos" },
   { id: "amor-ao-palestra", label: "Amor ao Palestra" },
   { id: "a-resenha", label: "A resenha" },
   { id: "fotos", label: "Fotos" },
@@ -56,6 +57,18 @@ export const quemSomos = {
     { rotulo: "Uma tradição", valor: "Estar juntos." },
     { rotulo: "Um sentimento", valor: "Ser Palestra." },
   ],
+};
+
+/* PRÓXIMOS JOGOS (depois de Nossa história) ------------------------ */
+export const jogos = {
+  id: "jogos",
+  label: "Próximos jogos",
+  titulo: "Próximos jogos do *Verdão*.",
+  texto: "A agenda do Palmeiras, atualizada direto do site oficial do clube.",
+  endpoint: "/api/jogos", // função na Vercel que lê palmeiras.com.br
+  calendario: { label: "Calendário completo", href: "https://palmeiras.com.br/calendario/" },
+  fonte: "Fonte: palmeiras.com.br",
+  semJogos: "Agenda indisponível agora. Confira o calendário completo no site do Palmeiras.",
 };
 
 /* 03 — AMOR AO PALESTRA ------------------------------------------ */
