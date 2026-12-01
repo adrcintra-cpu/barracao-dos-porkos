@@ -13,6 +13,7 @@ import {
   contato,
   rodape,
   galeria,
+  maiorCampeao,
 } from "../data/conteudo";
 import { destaque, palavras, semMarcas } from "../lib/destaque";
 
@@ -498,6 +499,22 @@ const ext = (href: string) => /^https?:/.test(href);
             ))}
           </ul>}
         </div>
+      </div>
+    </section>
+    <!-- FAIXA #MAIORCAMPEÃODOBRASIL -->
+    <section class="maior" aria-label="Maior campeão do Brasil">
+      <div class="wrap">
+        <img
+          src={maiorCampeao.imagem}
+          srcset={`${maiorCampeao.imagemSm} 830w, ${maiorCampeao.imagem} 1245w`}
+          sizes="(max-width: 960px) 92vw, 900px"
+          alt={maiorCampeao.alt}
+          width="1245"
+          height="416"
+          loading="lazy"
+          decoding="async"
+          data-reveal
+        />
       </div>
     </section>
   </main>
@@ -2443,6 +2460,21 @@ const ext = (href: string) => /^https?:/.test(href);
     .form-row {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* ---------- Faixa #MaiorCampeãoDoBrasil ---------- */
+  .maior {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    background:
+      radial-gradient(60% 120% at 50% 50%, rgb(46 107 63 / 0.45), transparent 70%),
+      var(--bg-2);
+    border-top: 1px solid var(--linha);
+  }
+  .maior img {
+    display: block;
+    width: min(100%, 900px);
+    height: auto;
+    margin-inline: auto;
   }
 
   /* ---------- Rodapé ---------- */

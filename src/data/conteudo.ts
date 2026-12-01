@@ -194,6 +194,13 @@ export const contato = {
   },
 };
 
+/* FAIXA #MAIORCAMPEÃODOBRASIL (antes do rodapé) ------------------ */
+export const maiorCampeao = {
+  imagem: "/media/maior-campeao-do-brasil.webp",
+  imagemSm: "/media/maior-campeao-do-brasil-sm.webp",
+  alt: "#MaiorCampeãoDoBrasil — Palmeiras campeão brasileiro em 1960, 1967, 1967, 1969, 1972, 1973, 1993, 1994, 1998, 2000, 2012, 2015, 2016, 2018, 2020, 2022 e 2023",
+};
+
 /* RODAPÉ --------------------------------------------------------- */
 export const rodape = {
   nome: "Barracão dos Porkos",
