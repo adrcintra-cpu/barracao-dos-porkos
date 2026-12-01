@@ -142,7 +142,7 @@ export const redes = {
     "Acompanhe nossos momentos, bastidores, brincadeiras, músicas e toda a paixão da porcada pelo Verdão.",
   // Só aparecem as redes com link preenchido.
   lista: [
-    { nome: "Instagram", href: "" }, // preencher com o perfil real
+    { nome: "Instagram", href: "https://www.instagram.com/barracaodosporko/" },
     { nome: "TikTok", href: "" }, // preencher com o perfil real
     { nome: "YouTube", href: "https://www.youtube.com/channel/UCgcVAcqCKMcdXNI4Rv7ZFUQ" },
     { nome: "Spotify", href: "https://open.spotify.com/artist/1ou5IaI1OjwomKnurJ9tsM" },
