@@ -371,7 +371,6 @@ const ext = (href: string) => /^https?:/.test(href);
         <ul class="logos">
           {parceiros.lista.map((p, i) => (
             <li class="parceiro" data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="tag">[ {String(i + 1).padStart(2, "0")} ]</span>
               {p.href ? (
                 <a href={p.href} target="_blank" rel="noopener">
                   {p.logo ? <img src={p.logo} alt={p.nome} loading="lazy" /> : <span>{p.nome}</span>}
@@ -385,7 +384,6 @@ const ext = (href: string) => /^https?:/.test(href);
           ))}
           {Array.from({ length: slotsParceiros }, (_, i) => (
             <li class="slot" data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="tag">[ {String(parceiros.lista.length + i + 1).padStart(2, "0")} ]</span>
               <span class="mono">Em breve</span>
             </li>
           ))}
