@@ -321,6 +321,7 @@ const ext = (href: string) => /^https?:/.test(href);
                 ))}
               </div>
             </div>
+            <div class="ipod-col">
             <!-- iPod clássico em 3D (CSS) com o Spotify na tela -->
             <div
               class="ipod-stage"
@@ -406,6 +407,16 @@ const ext = (href: string) => /^https?:/.test(href);
               </div>
               <div class="ipod-shadow" aria-hidden="true"></div>
 
+            </div>
+            <p class="ipod-dica" data-reveal>
+              <span class="ipod-dica-icone" aria-hidden="true">
+                <span class="anel"></span>
+              </span>
+              <span>
+                <strong class="mono">{radio.dica.titulo}</strong>
+                <span>{radio.dica.texto}</span>
+              </span>
+            </p>
             </div>
           </div>
         </div>
@@ -2104,6 +2115,58 @@ const ext = (href: string) => /^https?:/.test(href);
       scale: 0.84;
       transform-origin: 50% 100%;
     }
+  }
+
+  /* Convite para usar o iPod */
+  .ipod-col {
+    display: grid;
+    justify-items: center;
+  }
+  .ipod-dica {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: 380px;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid rgb(226 250 87 / 0.35);
+    border-radius: 16px;
+    background: rgb(226 250 87 / 0.06);
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .ipod-dica > span:last-child {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .ipod-dica strong {
+    color: var(--cerveja);
+    font-size: 0.72rem;
+  }
+  .ipod-dica-icone {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2e6b3f 0 32%, #fefefe 34% 100%);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  }
+  .ipod-dica-icone .anel {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--cerveja);
+    animation: dica-pulso 1.8s ease-out infinite;
+  }
+  @keyframes dica-pulso {
+    0% { transform: scale(0.8); opacity: 0.9; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  .ipod-stage.is-engaged + .ipod-dica .anel {
+    animation: none;
+    opacity: 0;
   }
 
   /* Telas do iPod ------------------------------------------- */

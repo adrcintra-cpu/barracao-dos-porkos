@@ -137,6 +137,11 @@ export const radio = {
     "O Palestrino AC transforma a paixão pelo Verdão em música, celebrando nossas histórias, nossas conquistas e o orgulho de ser palmeirense.",
     "Do Barracão para as plataformas digitais, uma trilha sonora feita para quem carrega o verde no coração.",
   ],
+  // Convite abaixo do iPod
+  dica: {
+    titulo: "Pode mexer: o iPod funciona!",
+    texto: "Gire a roda ou use ⏮ ⏭ para escolher a faixa e aperte o botão do meio para tocar. MENU volta para a lista.",
+  },
   artista: "Palestrino AC",
   // Faixas do iPod (YouTube — canal Palestrino AC). A primeira é a que aparece selecionada.
   faixas: [
