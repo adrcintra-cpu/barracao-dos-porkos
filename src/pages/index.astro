@@ -138,7 +138,7 @@ const ext = (href: string) => /^https?:/.test(href);
               decoding="async"
             />
             <span class="ring tag" aria-hidden="true">
-              • Avanti Palestra • Barracão dos Porkos • Avanti Palestra • Barracão dos Porkos
+              • Avanti Palestra • Barracão dos Porkos •
             </span>
           </div>
         </div>
@@ -1276,9 +1276,9 @@ const ext = (href: string) => /^https?:/.test(href);
     left: 50%;
     bottom: -2.25rem;
     transform: translateX(-50%);
-    white-space: nowrap;
+    width: max-content;
     max-width: 100%;
-    overflow: hidden;
+    text-align: center;
     color: var(--muted);
   }
   .stats {
