@@ -2077,10 +2077,12 @@ const ext = (href: string) => /^https?:/.test(href);
     max-height: calc(84px * var(--s, 1));
     height: auto;
     object-fit: contain;
-    transition: transform 0.3s;
+    transition: transform 0.3s, filter 0.3s;
   }
-  .logos a:hover img {
-    transform: scale(1.04);
+  .logos a:hover img,
+  .logos a:focus-visible img {
+    transform: scale(1.05);
+    filter: brightness(1.6);
   }
   .slot .mono {
     color: var(--muted);
