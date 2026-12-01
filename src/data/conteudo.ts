@@ -171,7 +171,7 @@ export const parceiros = {
     { nome: "Gazzotto Rural Pride BBQ", logo: "/media/parceiros/gazotto.svg", escala: 1.45, href: "https://gazzotto.com.br" },
     { nome: "Titanium", logo: "/media/parceiros/titanium.svg", href: "https://titaniumm.com.br" },
     { nome: "Villa Aparecida Panetteria", logo: "/media/parceiros/villa-aparecida.svg", escala: 1.5, href: "https://www.instagram.com/padariavillaaparecida" },
-    { nome: "Christ Assessoria em Seguros", logo: "/media/parceiros/christ-seguros.svg", escala: 1.3, href: "https://www.christassessoria.com.br" },
+    { nome: "TechBrisa Climatização", logo: "/media/parceiros/techbrisa.svg", escala: 1.3 },
     { nome: "OxyHub", logo: "/media/parceiros/oxyhub.svg", escala: 1.2, href: "https://oxyhub.com.br" },
   ] as { nome: string; logo?: string; href?: string; escala?: number }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
