@@ -445,3 +445,107 @@ section {
     justify-content: center;
   }
 }
+
+/* WhatsApp suspenso ----------------------------------------------- */
+.whats {
+  position: fixed;
+  z-index: 80;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: bottom 0.35s ease;
+}
+.whats-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 25px -8px rgb(0 0 0 / 0.55), inset 0 -3px 0 rgb(0 0 0 / 0.12);
+  animation: whats-pula 3.2s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+.whats-btn svg {
+  position: relative;
+  z-index: 1;
+  animation: whats-balanca 3.2s ease-in-out infinite;
+}
+.whats-onda {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: whats-onda 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.whats-onda--2 {
+  animation-delay: 1.2s;
+}
+.whats-dica {
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--creme);
+  color: var(--bg);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.whats:hover .whats-dica,
+.whats:focus-visible .whats-dica {
+  opacity: 1;
+  transform: none;
+}
+.whats:hover .whats-btn {
+  transform: scale(1.08);
+  animation-play-state: paused;
+}
+.whats:focus-visible {
+  outline: none;
+}
+.whats:focus-visible .whats-btn {
+  outline: 3px solid var(--cerveja);
+  outline-offset: 3px;
+}
+@keyframes whats-onda {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes whats-pula {
+  0%, 70%, 100% { transform: translateY(0); }
+  76% { transform: translateY(-8px); }
+  82% { transform: translateY(0); }
+  88% { transform: translateY(-4px); }
+  94% { transform: translateY(0); }
+}
+@keyframes whats-balanca {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-14deg); }
+  80% { transform: rotate(12deg); }
+  85% { transform: rotate(-8deg); }
+  90% { transform: rotate(5deg); }
+}
+/* Sobe para não ficar atrás do aviso de cookies */
+.cookies:not([hidden]) ~ .whats {
+  bottom: 8.5rem;
+}
+@media (max-width: 640px) {
+  .whats-btn { width: 54px; height: 54px; }
+  .whats-dica { display: none; }
+  .cookies:not([hidden]) ~ .whats { bottom: 13rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whats-btn, .whats-btn svg, .whats-onda { animation: none; }
+}
