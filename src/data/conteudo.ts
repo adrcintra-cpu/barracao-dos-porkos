@@ -204,7 +204,7 @@ export const contato = {
   // Formulário: ao enviar, abre o app de e-mail do visitante com a mensagem pronta
   // para o endereço abaixo (sem serviço externo).
   formulario: {
-    para: "andre@andrecintra.com.br",
+    para: "contato@barracaodosporkos.com.br",
     assunto: "Contato pelo site — Barracão dos Porkos",
     botao: "Enviar mensagem",
     aviso: "Abrimos seu app de e-mail com a mensagem pronta — é só enviar. Avanti!",
