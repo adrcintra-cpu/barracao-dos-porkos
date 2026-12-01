@@ -1587,12 +1587,9 @@ const ext = (href: string) => /^https?:/.test(href);
     list-style: none;
     padding: 0;
     margin-top: clamp(2.5rem, 6vw, 4rem);
-    columns: 4 240px;
-    column-gap: 12px;
-  }
-  .fotos li {
-    break-inside: avoid;
-    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
   .fotos a {
     position: relative;
@@ -1604,6 +1601,8 @@ const ext = (href: string) => /^https?:/.test(href);
   .fotos img {
     width: 100%;
     height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
   }
   .foto-ver {
@@ -1626,13 +1625,10 @@ const ext = (href: string) => /^https?:/.test(href);
     opacity: 1;
     transform: none;
   }
-  @media (max-width: 600px) {
+  @media (max-width: 760px) {
     .fotos {
-      columns: 2;
-      column-gap: 8px;
-    }
-    .fotos li {
-      margin-bottom: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
   }
 

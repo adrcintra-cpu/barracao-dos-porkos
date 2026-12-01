@@ -106,18 +106,12 @@ export const galeria = {
   texto:
     "O barracão cheio, a bandeira estendida, a porcada reunida. Alguns dos nossos momentos — tem muito mais no Instagram.",
   perfil: { label: "Ver mais no Instagram", href: "https://www.instagram.com/barracaodosporko/" },
-  // Fotos em /public/media/fotos/. Cada uma abre o post original no Instagram.
+  // 4 fotos em /public/media/fotos/, exibidas quadradas. Cada uma abre o post original no Instagram.
   fotos: [
     { src: "/media/fotos/bdp-foto-01.webp", w: 480, h: 640, alt: "Porcada fazendo festa com sinalizadores verdes dentro do barracão", post: "https://www.instagram.com/barracaodosporko/p/DgVIfNupeXa/" },
-    { src: "/media/fotos/bdp-foto-02.webp", w: 640, h: 640, alt: "Amigos reunidos no barracão em frente à bandeira do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/Def72KyMU0V/" },
     { src: "/media/fotos/bdp-foto-03.webp", w: 640, h: 640, alt: "Porcada na rua, à noite, com a bandeirona do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/DVpm0a2jOZg/" },
     { src: "/media/fotos/bdp-foto-04.webp", w: 640, h: 640, alt: "Porcada reunida à noite na mata, com a bandeira do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/DVpUopFDISH/" },
-    { src: "/media/fotos/bdp-foto-05.webp", w: 525, h: 640, alt: "Amigos com camisas do Palmeiras reunidos à noite entre as árvores", post: "https://www.instagram.com/barracaodosporko/p/DVXVpuqDAI3/" },
-    { src: "/media/fotos/bdp-foto-06.webp", w: 480, h: 640, alt: "Porcada de verde reunida à noite entre as árvores", post: "https://www.instagram.com/barracaodosporko/p/DQdUiLmDDWy/" },
-    { src: "/media/fotos/bdp-foto-07.webp", w: 480, h: 640, alt: "Galera no barracão sob a bandeira do Barracão dos Porkos", post: "https://www.instagram.com/barracaodosporko/p/DLeDbfaMi-J/" },
     { src: "/media/fotos/bdp-foto-08.webp", w: 640, h: 640, alt: "Amigos de verde reunidos em frente à bandeira do Barracão", post: "https://www.instagram.com/barracaodosporko/p/DLRLxZkM0_9/" },
-    { src: "/media/fotos/bdp-foto-09.webp", w: 640, h: 640, alt: "Porcada reunida no barracão", post: "https://www.instagram.com/barracaodosporko/p/DLGdzpfssWr/" },
-    { src: "/media/fotos/bdp-foto-10.webp", w: 640, h: 480, alt: "Turma do Barracão reunida em frente à bandeira", post: "https://www.instagram.com/barracaodosporko/p/DK8OClssDmF/" },
   ],
 };
 
