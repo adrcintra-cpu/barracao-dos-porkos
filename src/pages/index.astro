@@ -408,7 +408,8 @@ const ext = (href: string) => /^https?:/.test(href);
               <div class="ipod-shadow" aria-hidden="true"></div>
 
             </div>
-            <p class="ipod-dica" data-reveal>
+            </div>
+          <p class="ipod-dica" data-reveal>
               <span class="ipod-dica-icone" aria-hidden="true">
                 <span class="anel"></span>
               </span>
@@ -417,7 +418,6 @@ const ext = (href: string) => /^https?:/.test(href);
                 <span>{radio.dica.texto}</span>
               </span>
             </p>
-            </div>
           </div>
         </div>
       </div>
@@ -2123,10 +2123,10 @@ const ext = (href: string) => /^https?:/.test(href);
     justify-items: center;
   }
   .ipod-dica {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    max-width: 380px;
     margin-top: 0.5rem;
     padding: 0.85rem 1.1rem;
     border: 1px solid rgb(226 250 87 / 0.35);
@@ -2137,8 +2137,10 @@ const ext = (href: string) => /^https?:/.test(href);
     line-height: 1.4;
   }
   .ipod-dica > span:last-child {
-    display: grid;
-    gap: 0.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
   }
   .ipod-dica strong {
     color: var(--cerveja);
@@ -2164,7 +2166,7 @@ const ext = (href: string) => /^https?:/.test(href);
     0% { transform: scale(0.8); opacity: 0.9; }
     100% { transform: scale(1.35); opacity: 0; }
   }
-  .ipod-stage.is-engaged + .ipod-dica .anel {
+  .radio-body:has(.ipod-stage.is-engaged) .ipod-dica .anel {
     animation: none;
     opacity: 0;
   }

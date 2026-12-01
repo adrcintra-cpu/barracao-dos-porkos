@@ -150,7 +150,7 @@ a {
 
 section {
   position: relative;
-  padding-block: clamp(5rem, 12vw, 10rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
   scroll-margin-top: 4.5rem;
 }
 
