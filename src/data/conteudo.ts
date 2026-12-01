@@ -129,13 +129,13 @@ export const parceiros = {
   titulo: "Quem fortalece nossa *resenha*.",
   texto:
     "Amigos e parceiros que compartilham da nossa paixão e ajudam a manter viva a tradição do Barracão dos Porkos.",
-  // Adicione logos em /public/parceiros/ e preencha { nome, logo, href }
+  // Logos em /public/media/parceiros/. "escala" aumenta/diminui o logo (1 = padrão).
   lista: [
-    { nome: "OXYCOM", logo: "/media/parceiros/oxycom.svg" },
-    { nome: "Gazzotto Rural Pride BBQ", logo: "/media/parceiros/gazotto.svg" },
+    { nome: "OXYCOM", logo: "/media/parceiros/oxycom.svg", escala: 1.25 },
+    { nome: "Gazzotto Rural Pride BBQ", logo: "/media/parceiros/gazotto.svg", escala: 1.45 },
     { nome: "Titanium", logo: "/media/parceiros/titanium.svg" },
-    { nome: "Villa Aparecida Panetteria", logo: "/media/parceiros/villa-aparecida.svg" },
-  ] as { nome: string; logo?: string; href?: string }[],
+    { nome: "Villa Aparecida Panetteria", logo: "/media/parceiros/villa-aparecida.svg", escala: 1.5 },
+  ] as { nome: string; logo?: string; href?: string; escala?: number }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
 

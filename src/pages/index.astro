@@ -370,7 +370,7 @@ const ext = (href: string) => /^https?:/.test(href);
         <p class="sec-txt" data-reveal style="--d:.1s">{parceiros.texto}</p>
         <ul class="logos">
           {parceiros.lista.map((p, i) => (
-            <li class="parceiro" data-reveal style={`--d:${i * 0.06}s`}>
+            <li class="parceiro" data-reveal style={`--d:${i * 0.06}s; --s:${p.escala ?? 1}`}>
               {p.href ? (
                 <a href={p.href} target="_blank" rel="noopener">
                   {p.logo ? <img src={p.logo} alt={p.nome} loading="lazy" /> : <span>{p.nome}</span>}
@@ -2073,8 +2073,8 @@ const ext = (href: string) => /^https?:/.test(href);
     text-decoration: none;
   }
   .logos img {
-    width: min(72%, 220px);
-    max-height: 84px;
+    width: min(86%, calc(220px * var(--s, 1)));
+    max-height: calc(84px * var(--s, 1));
     height: auto;
     object-fit: contain;
     transition: transform 0.3s;
