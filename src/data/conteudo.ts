@@ -21,7 +21,7 @@ export const site = {
 
 /* Rastreamento: preencha os IDs para ativar. Nada carrega sem o aceite de cookies. */
 export const rastreamento = {
-  gtm: "", // Google Tag Manager, ex.: "GTM-XXXXXXX"
+  gtm: "GTM-T98L8SSQ", // Google Tag Manager, ex.: "GTM-XXXXXXX"
   ga4: "", // Google Analytics 4 direto (use só se não usar o GTM), ex.: "G-XXXXXXXXXX"
 };
 
