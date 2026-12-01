@@ -478,11 +478,6 @@ const ext = (href: string) => /^https?:/.test(href);
               </button>
               <p class="form-status mono" role="status" aria-live="polite" data-status></p>
             </div>
-            <p class="form-alt">
-              {contato.formulario.alternativa}{" "}
-              <a href={`mailto:${contato.formulario.para}`}>{contato.formulario.para}</a>
-              <button type="button" class="form-copiar mono" data-copiar={contato.formulario.para}>Copiar</button>
-            </p>
           </form>
           {contato.canais.length > 0 && <ul class="canais">
             {contato.canais.map((c, i) => (
@@ -999,16 +994,6 @@ const ext = (href: string) => /^https?:/.test(href);
         `mailto:${form.dataset.para}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
       status.textContent = form.dataset.aviso || "";
       status.className = "form-status mono ok";
-    });
-    const copiar = form.querySelector<HTMLButtonElement>("[data-copiar]");
-    copiar?.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(copiar.dataset.copiar || "");
-        copiar.textContent = "Copiado!";
-      } catch {
-        copiar.textContent = "Selecione e copie";
-      }
-      setTimeout(() => (copiar.textContent = "Copiar"), 2000);
     });
   }
 
@@ -2427,31 +2412,6 @@ const ext = (href: string) => /^https?:/.test(href);
   }
   .form-status.ok {
     color: var(--cerveja);
-  }
-  .form-alt {
-    margin-top: 0.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--linha);
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  .form-alt a {
-    color: var(--creme);
-    text-underline-offset: 3px;
-  }
-  .form-copiar {
-    margin-left: 0.5rem;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid var(--linha);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.65rem;
-    cursor: pointer;
-  }
-  .form-copiar:hover {
-    color: var(--cerveja);
-    border-color: var(--cerveja);
   }
   .form-status.erro {
     color: var(--vermelho);

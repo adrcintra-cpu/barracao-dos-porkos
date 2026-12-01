@@ -190,7 +190,6 @@ export const contato = {
     assunto: "Contato pelo site — Barracão dos Porkos",
     botao: "Enviar mensagem",
     aviso: "Abrimos seu app de e-mail com a mensagem pronta — é só enviar. Avanti!",
-    alternativa: "Não abriu? Escreva direto para",
   },
 };
 
