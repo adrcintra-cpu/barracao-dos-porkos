@@ -99,7 +99,7 @@ const ext = (href: string) => /^https?:/.test(href);
           <a class="btn" href={banner.cta.href}>
             {banner.cta.label} <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="btn btn--ghost" href="#radio">Rádio Barracão</a>
+          <a class="btn btn--ghost" href={banner.cta2.href}>{banner.cta2.label}</a>
         </div>
       </div>
 
@@ -110,15 +110,15 @@ const ext = (href: string) => /^https?:/.test(href);
       <button class="skip-intro mono" type="button" data-skip hidden>
         Pular abertura ↦
       </button>
-      <a class="scroll-cue mono" href="#quem-somos">
+      <a class="scroll-cue mono" href={`#${quemSomos.id}`}>
         <span>Role</span><span class="bar" aria-hidden="true"></span>
       </a>
     </section>
 
-    <!-- 01 — QUEM SOMOS -->
-    <section id="quem-somos" class="quem">
+    <!-- 02 — NOSSA HISTÓRIA -->
+    <section id={quemSomos.id} class="quem">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 01 ]</span>{quemSomos.label}</p>
+        <p class="sec-head mono"><span class="n">[ 02 ]</span>{quemSomos.label}</p>
         <div class="quem-grid">
           <div>
             <h2 class="display h2" data-reveal set:html={destaque(quemSomos.titulo)} />
@@ -144,21 +144,21 @@ const ext = (href: string) => /^https?:/.test(href);
         </div>
 
         <ul class="stats">
-          {quemSomos.numeros.map((s, i) => (
+          {quemSomos.destaques.map((s, i) => (
             <li data-reveal style={`--d:${i * 0.1}s`}>
               <span class="tag">[ {String(i + 1).padStart(2, "0")} ]</span>
-              <strong class="display">{s.valor}</strong>
               <span class="mono">{s.rotulo}</span>
+              <strong class="display">{s.valor}</strong>
             </li>
           ))}
         </ul>
       </div>
     </section>
 
-    <!-- 02 — AMOR AO PALESTRA -->
+    <!-- 03 — AMOR AO PALESTRA -->
     <section id="amor-ao-palestra" class="amor">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 02 ]</span>{amorAoPalestra.label}</p>
+        <p class="sec-head mono"><span class="n">[ 03 ]</span>{amorAoPalestra.label}</p>
         <div class="amor-grid">
           <div class="amor-copy">
             <p class="display manifesto" data-split aria-label={semMarcas(amorAoPalestra.manifesto)}>
@@ -168,8 +168,12 @@ const ext = (href: string) => /^https?:/.test(href);
                 </>
               ))}
             </p>
-            <p class="amor-txt" data-reveal style="--d:.15s">{amorAoPalestra.texto}</p>
-            <p class="tag amor-tag" data-reveal style="--d:.25s">[ 1914 → sempre ]</p>
+            <div class="amor-txt">
+              {amorAoPalestra.texto.map((t, i) => (
+                <p data-reveal style={`--d:${0.15 + i * 0.08}s`}>{t}</p>
+              ))}
+            </div>
+            <p class="display amor-frase" data-reveal style="--d:.4s">{amorAoPalestra.frase}</p>
           </div>
           <div class="amor-porco-wrap" data-reveal>
             <img
@@ -214,8 +218,8 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
-    <!-- 03 — FAÇA PARTE -->
-    <section id="faca-parte" class="parte">
+    <!-- 04 — A RESENHA -->
+    <section id={facaParte.id} class="parte">
       <img
         class="parte-bg"
         src="/media/b2.webp"
@@ -226,7 +230,7 @@ const ext = (href: string) => /^https?:/.test(href);
         decoding="async"
       />
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 03 ]</span>{facaParte.label}</p>
+        <p class="sec-head mono"><span class="n">[ 04 ]</span>{facaParte.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(facaParte.titulo)} />
         <ol class="cards">
           {facaParte.passos.map((p, i) => (
@@ -241,22 +245,13 @@ const ext = (href: string) => /^https?:/.test(href);
             </li>
           ))}
         </ol>
-        <a
-          class="btn"
-          href={facaParte.cta.href}
-          target={ext(facaParte.cta.href) ? "_blank" : undefined}
-          rel={ext(facaParte.cta.href) ? "noopener" : undefined}
-          data-reveal
-        >
-          {facaParte.cta.label} <span class="arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </section>
 
-    <!-- 04 — RÁDIO BARRACÃO -->
+    <!-- 05 — RÁDIO BARRACÃO -->
     <section id="radio" class="radio">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 04 ]</span>{radio.label}</p>
+        <p class="sec-head mono"><span class="n">[ 05 ]</span>{radio.label}</p>
         <div class="radio-panel" data-reveal>
           <div class="radio-head">
             <span class="onair mono"><span class="rec" aria-hidden="true"></span>No ar</span>
@@ -265,7 +260,9 @@ const ext = (href: string) => /^https?:/.test(href);
           <div class="radio-body">
             <div>
               <h2 class="display h2" set:html={destaque(radio.titulo)} />
-              <p class="radio-txt">{radio.texto}</p>
+              <div class="radio-txt">
+                {radio.texto.map((t) => <p>{t}</p>)}
+              </div>
               <div class="radio-links">
                 {radio.links.map((l) => (
                   <a class="btn btn--ghost" href={l.href} target="_blank" rel="noopener">
@@ -368,8 +365,9 @@ const ext = (href: string) => /^https?:/.test(href);
     <!-- 05 — EMPRESAS QUE ACREDITAM -->
     <section id="parceiros" class="parc">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 05 ]</span>{parceiros.label}</p>
+        <p class="sec-head mono"><span class="n">[ 06 ]</span>{parceiros.label}</p>
         <h2 class="display h2" data-reveal set:html={destaque(parceiros.titulo)} />
+        <p class="sec-txt" data-reveal style="--d:.1s">{parceiros.texto}</p>
         <ul class="logos">
           {parceiros.lista.map((p, i) => (
             <li data-reveal style={`--d:${i * 0.06}s`}>
@@ -380,24 +378,22 @@ const ext = (href: string) => /^https?:/.test(href);
           ))}
           {Array.from({ length: slotsParceiros }, (_, i) => (
             <li class="slot" data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="tag">[ vaga {String(i + 1).padStart(2, "0")} ]</span>
-              <span class="mono">Sua marca aqui</span>
+              <span class="tag">[ {String(i + 1).padStart(2, "0")} ]</span>
+              <span class="mono">Em breve</span>
             </li>
           ))}
         </ul>
-        <a class="btn btn--ghost" href={parceiros.cta.href} data-reveal>
-          {parceiros.cta.label} <span class="arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </section>
 
-    <!-- 06 — SIGAM NAS REDES -->
+    <!-- 07 — REDES SOCIAIS -->
     <section id="redes" class="redes">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 06 ]</span>{redes.label}</p>
-        <p class="display handle" data-reveal>{redes.handle}</p>
+        <p class="sec-head mono"><span class="n">[ 07 ]</span>{redes.label}</p>
+        <h2 class="display h2" data-reveal set:html={destaque(redes.titulo)} />
+        <p class="sec-txt" data-reveal style="--d:.1s">{redes.texto}</p>
         <ul class="redes-list">
-          {redes.lista.map((r, i) => (
+          {redes.lista.filter((r) => r.href).map((r, i) => (
             <li data-reveal style={`--d:${i * 0.08}s`}>
               <a href={r.href} target="_blank" rel="noopener">
                 <span class="tag">0{i + 1}</span>
@@ -410,13 +406,16 @@ const ext = (href: string) => /^https?:/.test(href);
       </div>
     </section>
 
-    <!-- 07 — CONTATO -->
+    <!-- 08 — CONTATO -->
     <section id="contato" class="contato">
       <div class="wrap">
-        <p class="sec-head mono"><span class="n">[ 07 ]</span>{contato.label}</p>
+        <p class="sec-head mono"><span class="n">[ 08 ]</span>{contato.label}</p>
         <div class="contato-grid">
-          <h2 class="display h2" data-reveal set:html={destaque(contato.titulo)} />
-          <ul class="canais">
+          <div>
+            <h2 class="display h2" data-reveal set:html={destaque(contato.titulo)} />
+            <p class="sec-txt" data-reveal style="--d:.1s">{contato.texto}</p>
+          </div>
+          {contato.canais.length > 0 && <ul class="canais">
             {contato.canais.map((c, i) => (
               <li data-reveal style={`--d:${i * 0.1}s`}>
                 <a
@@ -429,7 +428,7 @@ const ext = (href: string) => /^https?:/.test(href);
                 </a>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       </div>
     </section>
@@ -438,6 +437,10 @@ const ext = (href: string) => /^https?:/.test(href);
   <footer class="footer">
     <div class="wrap footer-in">
       <img src="/media/selo-sm.webp" alt="" width="56" height="58" loading="lazy" />
+      <div class="footer-brand">
+        <p class="display footer-nome">{rodape.nome}</p>
+        <p class="footer-tag">{rodape.tagline}</p>
+      </div>
       <p class="display footer-big" set:html={destaque(rodape.frase)} />
       <p class="mono footer-meta">© {ano} {site.nome}</p>
     </div>
@@ -1291,7 +1294,7 @@ const ext = (href: string) => /^https?:/.test(href);
     border-left: 1px solid var(--linha);
   }
   .stats strong {
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
     line-height: 1;
     color: var(--creme);
   }
@@ -1332,13 +1335,18 @@ const ext = (href: string) => /^https?:/.test(href);
     padding-bottom: clamp(3rem, 8vw, 7rem);
   }
   .amor-txt {
+    display: grid;
+    gap: 1rem;
     color: var(--muted);
     font-size: 1.1rem;
-    max-width: 44ch;
+    max-width: 46ch;
     margin-top: 2rem;
   }
-  .amor-tag {
-    margin-top: 1.5rem;
+  .amor-frase {
+    margin-top: 2rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    line-height: 1.05;
+    color: var(--cerveja);
   }
   .amor-porco-wrap {
     position: relative;
@@ -1563,10 +1571,12 @@ const ext = (href: string) => /^https?:/.test(href);
     padding: clamp(1.75rem, 4vw, 3rem) 1.5rem;
   }
   .radio-txt {
+    display: grid;
+    gap: 0.85rem;
     color: var(--muted);
-    max-width: 42ch;
+    max-width: 46ch;
     margin-top: 1.25rem;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
   }
   .radio-links {
     display: flex;
@@ -2081,11 +2091,6 @@ const ext = (href: string) => /^https?:/.test(href);
   .redes {
     background: var(--bg-2);
   }
-  .handle {
-    font-size: clamp(2.4rem, 8.5vw, 8rem);
-    color: var(--cerveja);
-    word-break: break-all;
-  }
   .redes-list {
     list-style: none;
     padding: 0;
@@ -2154,6 +2159,14 @@ const ext = (href: string) => /^https?:/.test(href);
     }
   }
 
+  /* Texto de apoio abaixo dos títulos */
+  .sec-txt {
+    max-width: 56ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+
   /* ---------- Rodapé ---------- */
   .footer {
     border-top: 1px solid var(--linha);
@@ -2169,9 +2182,21 @@ const ext = (href: string) => /^https?:/.test(href);
     width: 56px;
     height: auto;
   }
+  .footer-brand {
+    flex: 1 1 22rem;
+  }
+  .footer-nome {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .footer-tag {
+    margin-top: 0.4rem;
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
   .footer-big {
     font-size: clamp(1.8rem, 4vw, 3rem);
-    flex: 1;
   }
   .footer-meta {
     color: var(--muted);

@@ -2,96 +2,110 @@
  * BASE DE CONHECIMENTO — Barracão dos Porkos
  * ------------------------------------------------------------------
  * Todo o texto do site vive aqui. Edite este arquivo e o site muda.
- * Itens marcados com  TODO  são provisórios e precisam do dado real.
  * Nos títulos, a palavra entre *asteriscos* aparece em verde neon.
+ *
+ * Regras de conteúdo:
+ * - Nada de números fictícios (fundação, integrantes, rodadas).
+ * - O Barracão NÃO é torcida organizada: é um grupo de amigos.
+ * - Não anunciar produtos, serviços ou eventos sem confirmação.
+ * - Contatos e redes só entram com o dado real (itens vazios ficam ocultos).
  */
 
 export const site = {
   nome: "Barracão dos Porkos",
   titulo: "Barracão dos Porkos — Avanti, Palestra!",
   descricao:
-    "O barracão da porcada: torcida, resenha e cerveja gelada pelo Palmeiras. Faça parte, ouça a Rádio Barracão e siga nas redes.",
-  url: "", // TODO: domínio de produção, ex.: https://barracaodosporkos.com.br
+    "Um barracão, grandes amigos, chope gelado e uma paixão que não se explica. Aqui, ser palmeirense é um jeito de viver.",
+  url: "", // domínio de produção, quando houver
 };
 
 export const nav = [
-  { id: "quem-somos", label: "Quem somos" },
+  { id: "nossa-historia", label: "Nossa história" },
   { id: "amor-ao-palestra", label: "Amor ao Palestra" },
-  { id: "faca-parte", label: "Faça parte" },
+  { id: "a-resenha", label: "A resenha" },
   { id: "radio", label: "Rádio" },
   { id: "parceiros", label: "Parceiros" },
   { id: "contato", label: "Contato" },
 ];
 
-/* 00 — BANNER ---------------------------------------------------- */
+/* 01 — BANNER PRINCIPAL ------------------------------------------ */
 export const banner = {
-  eyebrow: "Barracão oficial da porcada",
+  eyebrow: "Onde a amizade veste verde.",
   tag: "[ AVANTI · PALESTRA ]",
+  // "Palmeiras" (2ª linha) aparece em verde neon
   titulo: ["Aqui o", "Palmeiras", "nunca joga", "sozinho."],
-  sub: "Torcida, resenha e cerveja gelada. Todo jogo, toda semana, o ano inteiro.",
-  cta: { label: "Faça parte", href: "#faca-parte" },
+  sub: "Um barracão, grandes amigos, chope gelado e uma paixão que não se explica. Aqui, ser palmeirense é um jeito de viver.",
+  cta: { label: "Conheça nossa história", href: "#nossa-historia" },
+  cta2: { label: "Ouça nosso som", href: "#radio" },
 };
 
-/* 01 — QUEM SOMOS ------------------------------------------------ */
+/* 02 — NOSSA HISTÓRIA -------------------------------------------- */
 export const quemSomos = {
-  label: "Quem somos",
-  titulo: "Um barracão. Uma *porcada*. Uma paixão só.",
+  id: "nossa-historia",
+  label: "Nossa história",
+  titulo: "De amigos de resenha a *irmãos* de arquibancada.",
   texto: [
-    // TODO: substituir pela história real do Barracão
-    "O Barracão dos Porkos nasceu de um grupo de amigos que não sabia assistir ao Palmeiras de outro jeito: junto, aos gritos e com o copo cheio.",
-    "Hoje é ponto de encontro de palmeirenses de todas as idades — gente que transforma cada jogo em festa e cada vitória em história pra contar.",
+    "O Barracão dos Porkos representa muito mais do que um lugar para assistir aos jogos do Palmeiras. É o ponto de encontro de amigos unidos por uma paixão em comum.",
+    "Em meio à simplicidade do barracão, ao velho trator, ao chope gelado e às boas resenhas, cada encontro ganha uma história.",
+    "É onde a gente discute escalação, reclama do juiz, comemora gol, sofre até o último minuto e encontra motivos para brindar.",
+    "O resultado pode até mudar. A amizade e o amor pelo Palmeiras, jamais.",
   ],
-  numeros: [
-    // TODO: números reais
-    { valor: "20XX", rotulo: "fundação do barracão" },
-    { valor: "000+", rotulo: "porkos na família" },
-    { valor: "38", rotulo: "rodadas por ano, todas juntas" },
+  destaques: [
+    { rotulo: "Uma paixão", valor: "Palmeiras." },
+    { rotulo: "Uma tradição", valor: "Estar juntos." },
+    { rotulo: "Um sentimento", valor: "Ser Palestra." },
   ],
 };
 
-/* 02 — AMOR AO PALESTRA ------------------------------------------ */
+/* 03 — AMOR AO PALESTRA ------------------------------------------ */
 export const amorAoPalestra = {
   label: "Amor ao Palestra",
-  manifesto:
-    "Chamaram de porco pra ofender. A gente pegou o apelido, vestiu a camisa e transformou em *orgulho*.",
-  texto:
-    "Desde 1914 o Palestra é mais que um time: é herança de família, é domingo sagrado, é arquibancada cantando. No Barracão a gente honra essa história em cada jogo.",
-  marquee: ["Avanti Palestra", "Porco", "Maior campeão do Brasil", "Barracão dos Porkos"],
+  manifesto: "O verde está no *sangue*.",
+  texto: [
+    "Não importa o campeonato, o adversário ou a fase. Quando o Palmeiras entra em campo, o coração bate diferente.",
+    "Ser Porko é carregar com orgulho nossas cores, respeitar nossa história e acreditar até o último apito.",
+    "Porque o Palmeiras não é apenas o time que escolhemos torcer. É parte de quem somos.",
+  ],
+  frase: "O jogo acaba. A paixão continua.",
+  marquee: ["Avanti Palestra", "Porco", "O verde está no sangue", "Barracão dos Porkos"],
 };
 
-/* 03 — FAÇA PARTE ------------------------------------------------ */
+/* 04 — A RESENHA ------------------------------------------------- */
 export const facaParte = {
-  label: "Faça parte",
-  titulo: "Chega mais. Tem lugar na *mesa*.",
+  id: "a-resenha",
+  label: "A resenha",
+  titulo: "O jogo é o motivo. A amizade é o que *fica*.",
   passos: [
     {
       n: "01",
-      titulo: "*Assista* com a gente",
-      texto: "Todos os jogos no telão, com a porcada reunida e a resenha rolando.",
-      tag: "jogos",
+      titulo: "Chope *gelado*",
+      texto: "Porque toda boa resenha merece um brinde.",
+      tag: "brinde",
     },
     {
       n: "02",
-      titulo: "Entre pro *grupo*",
-      texto: "Receba a agenda dos jogos, eventos e promoções em primeira mão.",
-      tag: "comunidade",
+      titulo: "Cornetagem *liberada*",
+      texto: "Todo mundo entende de futebol. Pelo menos até começar o jogo.",
+      tag: "resenha",
     },
     {
       n: "03",
-      titulo: "Vista o *manto*",
-      texto: "Camisas, bonés e kits exclusivos do Barracão. Porko que é porko anda uniformizado.",
-      tag: "loja",
+      titulo: "Até o último *apito*",
+      texto: "Na vitória ou na derrota, ninguém deixa de ser Palestra.",
+      tag: "raça",
     },
   ],
-  cta: { label: "Quero entrar no grupo", href: "https://wa.me/55XXXXXXXXXXX" }, // TODO: WhatsApp
 };
 
-/* 04 — RÁDIO BARRACÃO -------------------------------------------- */
+/* 05 — RÁDIO BARRACÃO -------------------------------------------- */
 export const radio = {
   label: "Rádio Barracão",
-  titulo: "Rádio *Barracão*",
-  texto:
-    "Pré-jogo, pós-jogo e a resenha que não cabe no grupo. A voz da porcada, no ar.",
+  titulo: "Nossa paixão virou *música*.",
+  texto: [
+    "Tem sentimento que não cabe em palavras. Precisa virar canto, batida e refrão.",
+    "O Palestrino AC transforma a paixão pelo Verdão em música, celebrando nossas histórias, nossas conquistas e o orgulho de ser palmeirense.",
+    "Do Barracão para as plataformas digitais, uma trilha sonora feita para quem carrega o verde no coração.",
+  ],
   artista: "Palestrino AC",
   // Faixas do iPod (YouTube — canal Palestrino AC). A primeira é a que aparece selecionada.
   faixas: [
@@ -104,45 +118,52 @@ export const radio = {
   // Item "Spotify" do menu do iPod
   spotifyUri: "spotify:artist:1ou5IaI1OjwomKnurJ9tsM",
   links: [
-    { label: "Spotify", href: "https://open.spotify.com/artist/1ou5IaI1OjwomKnurJ9tsM" },
-    { label: "YouTube", href: "https://www.youtube.com/channel/UCgcVAcqCKMcdXNI4Rv7ZFUQ" },
+    { label: "Ouça no Spotify", href: "https://open.spotify.com/artist/1ou5IaI1OjwomKnurJ9tsM" },
+    { label: "Ouça no YouTube", href: "https://www.youtube.com/channel/UCgcVAcqCKMcdXNI4Rv7ZFUQ" },
   ],
 };
 
-/* 05 — EMPRESAS QUE ACREDITAM ------------------------------------ */
+/* 06 — PARCEIROS ------------------------------------------------- */
 export const parceiros = {
-  label: "Empresas que acreditam",
-  titulo: "Quem fecha com a *porcada*.",
-  // TODO: adicionar logos em /public/parceiros/ e preencher { nome, logo, href }
+  label: "Parceiros",
+  titulo: "Quem fortalece nossa *resenha*.",
+  texto:
+    "Amigos e parceiros que compartilham da nossa paixão e ajudam a manter viva a tradição do Barracão dos Porkos.",
+  // Adicione logos em /public/parceiros/ e preencha { nome, logo, href }
   lista: [] as { nome: string; logo?: string; href?: string }[],
-  vagas: 6,
-  cta: { label: "Seja parceiro", href: "mailto:contato@barracaodosporkos.com.br" }, // TODO
+  vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
 
-/* RODAPÉ ------------------------------------------------------- */
-export const rodape = {
-  frase: "Avanti, *Palestra!*",
-};
-
-/* 06 — SIGAM NAS REDES ------------------------------------------- */
+/* 07 — REDES SOCIAIS --------------------------------------------- */
 export const redes = {
-  label: "Sigam nas redes",
-  handle: "@barracaodosporkos", // TODO: confirmar
+  label: "Redes sociais",
+  titulo: "A resenha continua por *aqui*.",
+  texto:
+    "Acompanhe nossos momentos, bastidores, brincadeiras, músicas e toda a paixão da porcada pelo Verdão.",
+  // Só aparecem as redes com link preenchido.
   lista: [
-    { nome: "Instagram", href: "#" }, // TODO
-    { nome: "TikTok", href: "#" }, // TODO
-    { nome: "YouTube", href: "#" }, // TODO
-    { nome: "X", href: "#" }, // TODO
+    { nome: "Instagram", href: "" }, // preencher com o perfil real
+    { nome: "TikTok", href: "" }, // preencher com o perfil real
+    { nome: "YouTube", href: "https://www.youtube.com/channel/UCgcVAcqCKMcdXNI4Rv7ZFUQ" },
+    { nome: "Spotify", href: "https://open.spotify.com/artist/1ou5IaI1OjwomKnurJ9tsM" },
   ],
 };
 
-/* 07 — CONTATO --------------------------------------------------- */
+/* 08 — CONTATO --------------------------------------------------- */
 export const contato = {
   label: "Contato",
-  titulo: "Bora *falar?*",
-  canais: [
-    { rotulo: "WhatsApp", valor: "(11) 00000-0000", href: "https://wa.me/55XXXXXXXXXXX" }, // TODO
-    { rotulo: "E-mail", valor: "contato@barracaodosporkos.com.br", href: "mailto:contato@barracaodosporkos.com.br" }, // TODO
-    { rotulo: "Endereço", valor: "Rua Exemplo, 000 — São Paulo/SP", href: "#" }, // TODO
-  ],
+  titulo: "Chega mais, *Porko!*",
+  texto:
+    "Quer trocar uma ideia, conhecer nossa história ou falar com a porcada? Entre em contato.",
+  // Só aparecem os canais preenchidos. Ex.:
+  // { rotulo: "WhatsApp", valor: "(11) 9xxxx-xxxx", href: "https://wa.me/5511..." }
+  canais: [] as { rotulo: string; valor: string; href: string }[],
+};
+
+/* RODAPÉ --------------------------------------------------------- */
+export const rodape = {
+  nome: "Barracão dos Porkos",
+  tagline:
+    "Amizade que virou família. Futebol que virou tradição. Palmeiras que virou religião.",
+  frase: "Avanti, *Palestra!*",
 };
