@@ -135,6 +135,7 @@ export const parceiros = {
     { nome: "Gazzotto Rural Pride BBQ", logo: "/media/parceiros/gazotto.svg", escala: 1.45 },
     { nome: "Titanium", logo: "/media/parceiros/titanium.svg" },
     { nome: "Villa Aparecida Panetteria", logo: "/media/parceiros/villa-aparecida.svg", escala: 1.5 },
+    { nome: "Christ Assessoria em Seguros", logo: "/media/parceiros/christ-seguros.svg", escala: 1.3 },
   ] as { nome: string; logo?: string; href?: string; escala?: number }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
