@@ -33,7 +33,6 @@ const ext = (href: string) => /^https?:/.test(href);
     <div class="wrap topbar-in">
       <a href="#topo" class="brand" aria-label={`${site.nome} — início`}>
         <img src="/media/selo-md.webp" srcset="/media/selo-sm.webp 128w, /media/selo-md.webp 256w" sizes="(max-width: 860px) 84px, 124px" alt="" width="124" height="129" fetchpriority="high" />
-        <span class="brand-name">Barracão<br />dos Porkos</span>
       </a>
       <nav aria-label="Principal" class="nav-desk">
         <ul>
@@ -1169,7 +1168,7 @@ const ext = (href: string) => /^https?:/.test(href);
     display: flex;
     align-items: center;
     align-self: stretch;
-    padding-left: calc(var(--selo) + 0.9rem);
+    width: var(--selo);
     text-decoration: none;
     transition: padding 0.3s ease;
   }
@@ -1184,12 +1183,6 @@ const ext = (href: string) => /^https?:/.test(href);
   }
   .brand:hover img {
     transform: translateY(-3px) rotate(-3deg);
-  }
-  .brand-name {
-    font-family: var(--f-display);
-    text-transform: uppercase;
-    font-size: 1.15rem;
-    line-height: 0.95;
   }
   .nav-desk ul {
     display: flex;
