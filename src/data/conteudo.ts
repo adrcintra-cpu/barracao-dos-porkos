@@ -132,6 +132,7 @@ export const parceiros = {
   // Adicione logos em /public/parceiros/ e preencha { nome, logo, href }
   lista: [
     { nome: "OXYCOM", logo: "/media/parceiros/oxycom.svg" },
+    { nome: "Gazzotto Rural Pride BBQ", logo: "/media/parceiros/gazotto.svg" },
   ] as { nome: string; logo?: string; href?: string }[],
   vagas: 6, // espaços exibidos enquanto a lista não está completa
 };
