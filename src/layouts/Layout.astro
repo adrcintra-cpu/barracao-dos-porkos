@@ -82,17 +82,21 @@ const ogImage = Astro.site ? new URL(image, Astro.site) : image;
         window.bdpCarregarRastreamento = function () {
           if (window.__bdpRastreio) return;
           window.__bdpRastreio = true;
-          var s = document.createElement("script");
-          s.async = true;
+          var add = function (src) {
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          };
           if (gtm) {
             dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-            s.src = "https://www.googletagmanager.com/gtm.js?id=" + gtm;
-          } else {
-            s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4;
-            gtag("js", new Date());
-            gtag("config", ga4, { anonymize_ip: true });
+            add("https://www.googletagmanager.com/gtm.js?id=" + gtm);
           }
-          document.head.appendChild(s);
+          if (ga4) {
+            add("https://www.googletagmanager.com/gtag/js?id=" + ga4);
+            gtag("js", new Date());
+            gtag("config", ga4);
+          }
         };
         if (aceito) window.bdpCarregarRastreamento();
       </script>
